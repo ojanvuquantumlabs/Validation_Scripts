@@ -1,0 +1,166 @@
+{
+  "stage": 10,
+  "name": "1,008-Qumode (3:1 Chromatic) & 336-Qubit Programmability Proof",
+  "timestamp_utc": "2026-12-07T06:24:21.281926+00:00",
+  "api_base": "https://api.ojanvu.com",
+  "device_id": "qpu_254f9eac3455",
+  "total_runtime_s": 477.27,
+  "stage10_passed": true,
+  "sub_10_1_addressability_336q": {
+    "n_qubits": 336,
+    "shots_per_pattern": 3,
+    "pattern_p": {
+      "job_id": "oj_job_687c03916fac43b4",
+      "architecture": "HYBRID_CQO_MBQC_ADAPTIVE",
+      "qec_enabled": true,
+      "qec_telemetry": {
+        "measurements": 1008,
+        "chromatic_faults_rejected": 492,
+        "gkp_syndromes_in_voronoi": 0,
+        "mean_abs_delta_q": 0.00036,
+        "mean_s1": 0.97606,
+        "mean_s2": 0.9756
+      },
+      "exact_recovery_rate": 1.0,
+      "bit_accuracy": 1.0,
+      "hw_ms": 90357.0,
+      "cloud_wall_s": 94.307,
+      "ms_per_qubit_shot": 89.64
+    },
+    "pattern_complement_p": {
+      "job_id": "oj_job_68205fef4602450a",
+      "architecture": "HYBRID_CQO_MBQC_ADAPTIVE",
+      "qec_enabled": true,
+      "qec_telemetry": {
+        "measurements": 1008,
+        "chromatic_faults_rejected": 490,
+        "gkp_syndromes_in_voronoi": 0,
+        "mean_abs_delta_q": 0.00066,
+        "mean_s1": 0.95374,
+        "mean_s2": 0.95519
+      },
+      "exact_recovery_rate": 1.0,
+      "bit_accuracy": 1.0,
+      "hw_ms": 91263.0,
+      "cloud_wall_s": 94.222,
+      "ms_per_qubit_shot": 90.539
+    },
+    "complement_toggled_bits": 336,
+    "passed": true
+  },
+  "sub_10_2_superposition_1008_qumodes": {
+    "n_qubits": 336,
+    "wdm_carriers": 3,
+    "tdm_slots": 336,
+    "physical_qumodes_per_shot": 1008,
+    "total_physical_qumode_samples": 3024,
+    "shots": 3,
+    "distinct_outcomes": 3,
+    "job_id": "oj_job_0458f533deed420c",
+    "architecture": "HYBRID_CQO_MBQC_ADAPTIVE",
+    "hybrid_engine": "CQO_BLOCH_OPTICAL",
+    "qec_enabled": true,
+    "qubit_type": "LOGICAL_FAULT_TOLERANT",
+    "bitstring_lengths_ok": true,
+    "aggregate_p1": 0.4375,
+    "mean_pairwise_hamming_distance": 167.33,
+    "expected_min_chromatic_measurements": 1008,
+    "qec_telemetry": {
+      "measurements": 1008,
+      "chromatic_faults_rejected": 1008,
+      "gkp_syndromes_in_voronoi": 1008,
+      "mean_abs_delta_q": 0.75251,
+      "mean_s1": 1.04271,
+      "mean_s2": 1.24456
+    },
+    "hw_ms": 129896.0,
+    "cloud_wall_s": 133.017,
+    "ms_per_qubit_shot": 128.865,
+    "passed": true
+  },
+  "sub_10_3a_ghz_64": {
+    "n_qubits": 64,
+    "shots": 5,
+    "job_id": "oj_job_a242345e73be4d64",
+    "architecture": "HYBRID_CQO_MBQC_ADAPTIVE",
+    "qec_enabled": true,
+    "bitstring_lengths_ok": true,
+    "bit_correlation_fidelity": 1.0,
+    "exact_ghz_parity": 1.0,
+    "zeros_count": 2,
+    "ones_count": 3,
+    "qec_telemetry": {
+      "measurements": 320,
+      "chromatic_faults_rejected": 128,
+      "gkp_syndromes_in_voronoi": 5,
+      "mean_abs_delta_q": 0.01035,
+      "mean_s1": 0.75932,
+      "mean_s2": 0.76082
+    },
+    "hw_ms": 29893.0,
+    "cloud_wall_s": 31.612,
+    "ms_per_qubit_shot": 93.416,
+    "passed": true
+  },
+  "sub_10_3b_ghz_128": {
+    "n_qubits": 128,
+    "shots": 5,
+    "job_id": "oj_job_691cb36c9456489b",
+    "architecture": "HYBRID_CQO_MBQC_ADAPTIVE",
+    "qec_enabled": true,
+    "bitstring_lengths_ok": true,
+    "bit_correlation_fidelity": 1.0,
+    "exact_ghz_parity": 1.0,
+    "zeros_count": 2,
+    "ones_count": 3,
+    "qec_telemetry": {
+      "measurements": 640,
+      "chromatic_faults_rejected": 257,
+      "gkp_syndromes_in_voronoi": 5,
+      "mean_abs_delta_q": 0.00517,
+      "mean_s1": 0.76369,
+      "mean_s2": 0.76556
+    },
+    "hw_ms": 59721.0,
+    "cloud_wall_s": 62.976,
+    "ms_per_qubit_shot": 93.314,
+    "passed": true
+  },
+  "sub_10_3c_bv_128": {
+    "n_qubits": 128,
+    "secret_bits": 127,
+    "shots": 5,
+    "job_id": "oj_job_7d2c0dede91c4666",
+    "architecture": "HYBRID_CQO_MBQC_ADAPTIVE",
+    "qec_enabled": true,
+    "secret_msb_to_lsb": "0001011101010011111000011000111101000111010000011000000111010110100001011011011100000010101110010100110110100101100100001111110",
+    "bitstring_lengths_ok": true,
+    "exact_recovery_rate": 1.0,
+    "bit_accuracy": 1.0,
+    "qec_telemetry": {
+      "measurements": 635,
+      "chromatic_faults_rejected": 330,
+      "gkp_syndromes_in_voronoi": 0,
+      "mean_abs_delta_q": 0.00043,
+      "mean_s1": 1.0203,
+      "mean_s2": 1.0214
+    },
+    "hw_ms": 56682.0,
+    "cloud_wall_s": 61.135,
+    "ms_per_measured_qubit_shot": 89.263,
+    "passed": true
+  },
+  "sub_10_4_optical_runtime_scaling": {
+    "rates_ms_per_qubit_shot": {
+      "register_336_p": 89.64,
+      "register_336_complement_p": 90.539,
+      "hadamard_336": 128.865,
+      "ghz_64": 93.416,
+      "ghz_128": 93.314,
+      "bv_128": 89.263
+    },
+    "basis_max_min_ratio": 1.014,
+    "max_min_ratio": 1.444,
+    "passed": true
+  }
+}

@@ -8,8 +8,9 @@ Read [SCOPE.md](SCOPE.md) before evaluating results so the hardware model and me
 
 | Capability | Supported Scope | Validated In |
 | :--- | :--- | :--- |
-| Circuit width | Up to 336 qubits (128Q multi-qubit Clifford / MBQC stabilizer feedforward) | Stages 2, 3, 4, 5 |
-| Gate set | 1Q (`h`, `x`, `y`, `z`, `s`, `sdg`, `t`, `tdg`, `rx`, `ry`, `rz`, `u1..u3`, `id`), 2Q (`cx`, `cz`, `swap`), `measure`, classical `if` | Stages 3, 4, 5 |
+| Physical optical qumodes | 1,008 orthogonal qumodes (3 WDM wavelengths x 336 TDM slots) | Stages 2, 3, 10 |
+| Logical qubits | Up to 336 logical qubits (up to 128Q multi-qubit Clifford / MBQC stabilizer feedforward) | Stages 2, 3, 4, 5, 10 |
+| Gate set | 1Q (`h`, `x`, `y`, `z`, `s`, `sdg`, `t`, `tdg`, `rx`, `ry`, `rz`, `u1..u3`, `id`), 2Q (`cx`, `cz`, `swap`), `measure`, classical `if` | Stages 3, 4, 5, 10 |
 | QUBO / Ising solver | Up to 336 variables (all-to-all couplings) | Stages 1, 6, 7, 9 |
 | Optical VQE | 1-qubit (`2x2` active-space) Hamiltonians + analytical TI | Stage 8 |
 | Operating environment | Room temperature, 3-wavelength optical bench with 3:1 chromatic fault rejection, 50 W max PSU | Stages 2, 3, 9 |
@@ -20,7 +21,7 @@ See [SCOPE.md](SCOPE.md) for architecture and metrology boundaries (including si
 
 ```text
 Validation_Scripts/
-├── run_validation.py        Sequential test runner (Stages 1 to 9)
+├── run_validation.py        Sequential test runner (Stages 1 to 10)
 ├── setup_benchmarks.sh      Clones third-party suites and compiles NIST tools
 ├── requirements.txt         Python package dependencies
 ├── SCOPE.md                 Architecture boundaries and measurement notes
@@ -35,7 +36,8 @@ Validation_Scripts/
 │   ├── stage6_qscore.py
 │   ├── stage7_qubo_ising_tts.py
 │   ├── stage8_optical_vqe.py
-│   └── stage9_stability_energy.py
+│   ├── stage9_stability_energy.py
+│   └── stage10_qubit_capacity.py
 ├── reference_results/       Reference JSON outputs from a full live run
 └── results/                 Output directory created during local runs
 ```
@@ -53,6 +55,7 @@ Validation_Scripts/
 | 7 | `stage7_qubo_ising_tts.py` | QOBLIB MIS, QPLIB QUBO, dense Gaussian Ising spin-glass (N=16..336), TTS99 trials |
 | 8 | `stage8_optical_vqe.py` | Optical VQE curves (H2, HeH+, LiH, active-space) and analytical TI control |
 | 9 | `stage9_stability_energy.py` | 30-job longitudinal loop (Born-90, Bell-2Q, MaxCut-336), drift slope, P3329 energy bound |
+| 10 | `stage10_qubit_capacity.py` | 336Q P/~P addressability, 336Q Hadamard & 1,008-qumode 3:1 telemetry, 64Q/128Q GHZ + 128Q BV, optical runtime scaling |
 
 ## Setup
 
@@ -102,7 +105,7 @@ Run a quick 3-stage check (bridge, optics/RNG, and VQE):
 python3 run_validation.py --stages 1,2,8 --stop-on-fail
 ```
 
-Run all 9 stages sequentially:
+Run all 10 stages sequentially:
 
 ```bash
 python3 run_validation.py --stages all --stop-on-fail
@@ -128,4 +131,4 @@ python3 benchmarks/stage4_qcvv_pygsti_rb_mirror.py
 
 ## Reference Outputs
 
-`reference_results/` holds the JSON outputs recorded from a complete 9-stage hardware run (`stage1_bridge_and_solver.json` through `stage9_stability_energy.json`). Each file includes per-circuit `job_id`s, counts, energies, and timing data for direct comparison against new runs in `results/`.
+`reference_results/` holds the JSON outputs recorded from a complete 10-stage hardware run (`stage1_bridge_and_solver.json` through `stage10_qubit_capacity.json`). Each file includes per-circuit `job_id`s, counts, energies, and timing data for direct comparison against new runs in `results/`.

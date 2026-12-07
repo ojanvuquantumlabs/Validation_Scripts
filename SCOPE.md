@@ -6,7 +6,8 @@ This document defines what Planck 2 claims physically and how to interpret the b
 
 | Parameter | Limit / Specification | Notes |
 | :--- | :--- | :--- |
-| OpenQASM 2.0 register width | Up to 336 qubits | Time-division optical register; up to 128 qubits for multi-qubit Clifford / MBQC stabilizer feedforward (tested at 128Q in Stage 2 and 32Q mirror circuits in Stage 4) |
+| Physical optical qumodes | 1,008 orthogonal qumodes (3 WDM x 336 TDM) | Three optical wavelengths multiplexed across 336 time-division slots per shot with 3:1 chromatic fault rejection (verified in Stage 10) |
+| Logical qubits (OpenQASM 2.0) | Up to 336 logical qubits (128Q Clifford / MBQC) | 336Q register readout verified in Stage 10; correlated multi-qubit Clifford / MBQC stabilizer feedforward up to 128Q verified via 64Q/128Q GHZ and 128Q BV in Stage 10 and 32Q mirror circuits in Stage 4 |
 | Supported gate set | 1Q: `h`, `x`, `y`, `z`, `s`, `sdg`, `t`, `tdg`, `rx`, `ry`, `rz`, `u1`, `u2`, `u3`, `id`<br>2Q: `cx`, `cz`, `swap`<br>Control: `measure`, `if` | Supports mid-circuit measurement and classical `if` feedforward |
 | QUBO / Ising solver | Up to 336 variables | `/v1/solve/qubo` and `/v1/solve/ising`; TNO Q-Score tested through N=336 |
 | Optical VQE | 1-qubit (`2x2` active-space) | `/v1/solve/hamiltonian` and analytical TI (`/v1/solve/fep`) |

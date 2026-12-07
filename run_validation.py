@@ -25,12 +25,13 @@ STAGES: Dict[int, Tuple[str, str, str]] = {
     7: ("QOBLIB, QPLIB, Dense Ising & TTS99", "stage7_qubo_ising_tts.py", "stage7_qubo_ising_tts.json"),
     8: ("Optical VQE (H2, HeH+, LiH, Active Space) & TI Control", "stage8_optical_vqe.py", "stage8_optical_vqe.json"),
     9: ("Longitudinal Stability, Drift & P3329 Energy Bound", "stage9_stability_energy.py", "stage9_stability_energy.json"),
+    10: ("Qubit & Qumode Capacity (64Q, 128Q, 336Q / 1,008 Qumodes)", "stage10_qubit_capacity.py", "stage10_qubit_capacity.json"),
 }
 
 
 def parse_stages(spec: str) -> List[int]:
     if spec.strip().lower() == "all":
-        return list(range(1, 10))
+        return list(range(1, 11))
     out: List[int] = []
     for part in spec.split(","):
         part = part.strip()
@@ -47,7 +48,7 @@ def parse_stages(spec: str) -> List[int]:
                 out.append(idx)
     for idx in out:
         if idx not in STAGES:
-            raise ValueError(f"Invalid stage number: {idx} (expected 1..9)")
+            raise ValueError(f"Invalid stage number: {idx} (expected 1..10)")
     return out
 
 
@@ -124,7 +125,7 @@ def main() -> int:
     for s in selected:
         label, script_name, json_name = STAGES[s]
         script_path = BENCH_DIR / script_name
-        print(f"\n>>> Starting Stage {s}/9: {label} (benchmarks/{script_name})", flush=True)
+        print(f"\n>>> Starting Stage {s}/10: {label} (benchmarks/{script_name})", flush=True)
         t0 = time.perf_counter()
         proc = subprocess.run([py_exe, str(script_path)], cwd=str(REPO_DIR), env=env)
         dt = time.perf_counter() - t0
