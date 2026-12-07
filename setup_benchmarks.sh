@@ -17,9 +17,28 @@ clone_if_missing() {
 }
 
 clone_if_missing "SP800-90B_EntropyAssessment" "https://github.com/usnistgov/SP800-90B_EntropyAssessment.git"
-if [ ! -x "$EXT_DIR/SP800-90B_EntropyAssessment/cpp/ea_non_iid" ] || [ ! -x "$EXT_DIR/SP800-90B_EntropyAssessment/cpp/ea_iid" ]; then
+EA_CPP="$EXT_DIR/SP800-90B_EntropyAssessment/cpp"
+if [ ! -x "$EA_CPP/ea_non_iid" ] || [ ! -x "$EA_CPP/ea_iid" ]; then
   echo "[BUILD] Compiling NIST SP 800-90B C++ binaries..."
-  make -C "$EXT_DIR/SP800-90B_EntropyAssessment/cpp" non_iid iid
+  if [ "$(uname -s)" = "Darwin" ]; then
+    BREW_PREFIX="$(brew --prefix 2>/dev/null || echo /opt/homebrew)"
+    for pkg in libdivsufsort jsoncpp libomp openssl@3; do
+      if [ ! -d "$BREW_PREFIX/opt/$pkg" ]; then
+        echo "[ERROR] Missing Homebrew package '$pkg'. Run:" >&2
+        echo "  brew install libdivsufsort jsoncpp libomp openssl@3" >&2
+        exit 1
+      fi
+    done
+    make -C "$EA_CPP" \
+      ARCH="$(uname -m)" \
+      CXX=clang++ \
+      CXXFLAGS="-std=c++11 -O2 -Xpreprocessor -fopenmp -I$BREW_PREFIX/opt/libomp/include -I$BREW_PREFIX/opt/jsoncpp/include -I$BREW_PREFIX/opt/libdivsufsort/include -I$BREW_PREFIX/opt/openssl@3/include" \
+      LIB="-lbz2 -lpthread -L$BREW_PREFIX/opt/libdivsufsort/lib -ldivsufsort -ldivsufsort64 -L$BREW_PREFIX/opt/libomp/lib -lomp" \
+      SHARED_LIB="-L$BREW_PREFIX/opt/jsoncpp/lib -ljsoncpp -L$BREW_PREFIX/opt/openssl@3/lib -lcrypto" \
+      non_iid iid
+  else
+    make -C "$EA_CPP" non_iid iid
+  fi
 fi
 
 clone_if_missing "QASMBench" "https://github.com/pnnl/QASMBench.git"

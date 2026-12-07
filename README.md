@@ -44,7 +44,10 @@ Validation_Scripts/
 
 ## Setup
 
-Python 3.10 or newer, git, and a C++ compiler (for the NIST SP 800-90B tools) are required.
+Python 3.10 or newer, git, and the C++ build libraries for Stage 2's NIST SP 800-90B tools are required:
+
+- macOS: `brew install libdivsufsort jsoncpp libomp openssl@3`
+- Ubuntu/Debian: `sudo apt install build-essential libbz2-dev libdivsufsort-dev libjsoncpp-dev libssl-dev`
 
 ```bash
 git clone https://github.com/ojanvuquantumlabs/Validation_Scripts.git
