@@ -4,6 +4,18 @@ This repository contains the live cloud validation scripts for the Ojanvu Planck
 
 Read [SCOPE.md](SCOPE.md) before evaluating results so the hardware model and measurement boundaries are clear.
 
+## System Specifications
+
+| Capability | Supported Scope | Validated In |
+| :--- | :--- | :--- |
+| Circuit width | Up to 336 qubits (128Q multi-qubit Clifford / MBQC stabilizer feedforward) | Stages 2, 3, 4, 5 |
+| Gate set | 1Q (`h`, `x`, `y`, `z`, `s`, `sdg`, `t`, `tdg`, `rx`, `ry`, `rz`, `u1..u3`, `id`), 2Q (`cx`, `cz`, `swap`), `measure`, classical `if` | Stages 3, 4, 5 |
+| QUBO / Ising solver | Up to 336 variables (all-to-all couplings) | Stages 1, 6, 7, 9 |
+| Optical VQE | 1-qubit (`2x2` active-space) Hamiltonians + analytical TI | Stage 8 |
+| Operating environment | Room temperature, 3-wavelength optical bench with 3:1 chromatic fault rejection, 50 W max PSU | Stages 2, 3, 9 |
+
+See [SCOPE.md](SCOPE.md) for architecture and metrology boundaries (including single-qubit vs. multi-qubit optical pulsing and non-entangling limits).
+
 ## Layout
 
 ```text

@@ -2,6 +2,16 @@
 
 This document defines what Planck 2 claims physically and how to interpret the benchmark outputs in this suite. Validators are encouraged to submit blind circuits and matrices of their own alongside running the scripts in `benchmarks/`.
 
+## Supported System Limits
+
+| Parameter | Limit / Specification | Notes |
+| :--- | :--- | :--- |
+| OpenQASM 2.0 register width | Up to 336 qubits | Time-division optical register; up to 128 qubits for multi-qubit Clifford / MBQC stabilizer feedforward (tested at 128Q in Stage 2 and 32Q mirror circuits in Stage 4) |
+| Supported gate set | 1Q: `h`, `x`, `y`, `z`, `s`, `sdg`, `t`, `tdg`, `rx`, `ry`, `rz`, `u1`, `u2`, `u3`, `id`<br>2Q: `cx`, `cz`, `swap`<br>Control: `measure`, `if` | Supports mid-circuit measurement and classical `if` feedforward |
+| QUBO / Ising solver | Up to 336 variables | `/v1/solve/qubo` and `/v1/solve/ising`; TNO Q-Score tested through N=336 |
+| Optical VQE | 1-qubit (`2x2` active-space) | `/v1/solve/hamiltonian` and analytical TI (`/v1/solve/fep`) |
+| Operating envelope | Room temperature (no cryogenics) | 3-wavelength optical bench with 3:1 chromatic fault rejection; 50 W PSU ceiling (15-25 W nominal) |
+
 ## 1. Architecture Class
 
 Planck 2 is a Classical-Optical Hybrid processor. Multi-qubit Clifford and measurement-based stabilizer evolution runs in an `O(N^2)` classical control frame, paired with physical RGB laser, retarder, and photodiode measurements.
