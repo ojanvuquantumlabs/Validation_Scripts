@@ -21,7 +21,7 @@ REPO_DIR = Path(__file__).resolve().parent.parent
 if str(REPO_DIR) not in sys.path:
     sys.path.insert(0, str(REPO_DIR))
 
-from lib.config import get_api_base, get_device_id, get_results_dir, load_api_key, get_ssl_context
+from lib.config import get_api_base, get_device_id, get_results_dir, load_api_key, get_ssl_context, attach_device_id, select_online_device
 SSL_CTX = get_ssl_context()
 
 API_BASE = get_api_base()
@@ -189,9 +189,7 @@ def run_check_1_1() -> Dict[str, Any]:
     res: Dict[str, Any] = {"name": "1.1 Device & Studio Deployment", "passed": False}
     try:
         devs = http_get_json("/v1/devices").get("devices", [])
-        target = next((d for d in devs if d.get("id") == DEVICE_ID), None)
-        if not target:
-            raise RuntimeError(f"Device {DEVICE_ID} not found in /v1/devices")
+        target = select_online_device(devs, DEVICE_ID)
 
         html = fetch_text(STUDIO_URL)
         m = re.search(r"app\.js\?v=(\d+)", html)
@@ -228,7 +226,7 @@ def run_check_1_2() -> Dict[str, Any]:
     try:
         job, wall_s = submit_and_poll(
             "/v1/jobs",
-            {"name": "Stage1-Bell-2Q-Telemetry", "circuit": qasm, "shots": 40, "device_id": DEVICE_ID},
+            attach_device_id({"name": "Stage1-Bell-2Q-Telemetry", "circuit": qasm, "shots": 40}, DEVICE_ID),
             timeout_s=120.0,
         )
         res["job_id"] = job.get("job_id")
@@ -285,7 +283,7 @@ def run_qubo_cloud_check(check_label: str, n: int, shots: int, timeout_s: float 
         adj, Q, m_edges = generate_gnp_maxcut(n, 0.5, SEED)
         job, wall_s = submit_and_poll(
             "/v1/solve/qubo?sync=false",
-            {"name": f"Stage1-MaxCut-N{n}", "matrix": Q, "n_vars": n, "shots": shots, "device_id": DEVICE_ID},
+            attach_device_id({"name": f"Stage1-MaxCut-N{n}", "matrix": Q, "n_vars": n, "shots": shots}, DEVICE_ID),
             timeout_s=timeout_s,
         )
         res["job_id"] = job.get("job_id")
@@ -351,7 +349,7 @@ def run_check_1_4_ising() -> Dict[str, Any]:
 
         job, wall_s = submit_and_poll(
             "/v1/solve/ising?sync=false",
-            {"name": "Stage1-SpinGlass-N32", "J": J, "h": h, "shots": shots, "device_id": DEVICE_ID},
+            attach_device_id({"name": "Stage1-SpinGlass-N32", "J": J, "h": h, "shots": shots}, DEVICE_ID),
             timeout_s=180.0,
         )
         res["job_id"] = job.get("job_id")
@@ -426,7 +424,7 @@ def main() -> int:
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "api_base": API_BASE,
         "studio_url": STUDIO_URL,
-        "device_id": DEVICE_ID,
+        "device_id": DEVICE_ID or "auto",
         "stage1_passed": all_passed,
         "checks": checks,
     }

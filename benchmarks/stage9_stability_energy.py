@@ -18,7 +18,7 @@ REPO_DIR = Path(__file__).resolve().parent.parent
 if str(REPO_DIR) not in sys.path:
     sys.path.insert(0, str(REPO_DIR))
 
-from lib.config import get_api_base, get_device_id, get_results_dir, load_api_key, get_ssl_context
+from lib.config import get_api_base, get_device_id, get_results_dir, load_api_key, get_ssl_context, attach_device_id, select_online_device
 SSL_CTX = get_ssl_context()
 
 API_BASE = get_api_base()
@@ -91,7 +91,7 @@ def run_qasm_async(api_key: str, name: str, circuit: str, shots: int) -> Tuple[D
         "POST",
         "/v1/jobs?sync=false",
         api_key,
-        {"name": name, "circuit": circuit, "shots": shots, "device_id": DEVICE_ID},
+        attach_device_id({"name": name, "circuit": circuit, "shots": shots}, DEVICE_ID),
         timeout=60,
     )
     job_id = sub.get("job_id")
@@ -187,7 +187,7 @@ def main() -> int:
         print(f"\n--- Cycle {c}/10 ---")
 
         # 1. Born-90 (40 shots)
-        j_born, w_born = run_qasm_async(api_key, f"Stage10_C{c:02d}_Born90", BORN_QASM, 40)
+        j_born, w_born = run_qasm_async(api_key, f"Stage9_C{c:02d}_Born90", BORN_QASM, 40)
         jobs_ok += 1
         qr_b = extract_qasm_result(j_born)
         cnt_b = parse_dict(j_born.get("counts")) or parse_dict(qr_b.get("counts")) or parse_dict(parse_dict(j_born.get("result")).get("counts"))
@@ -203,7 +203,7 @@ def main() -> int:
         time.sleep(2.0)
 
         # 2. Bell-2Q (30 shots)
-        j_bell, w_bell = run_qasm_async(api_key, f"Stage10_C{c:02d}_Bell2Q", BELL_QASM, 30)
+        j_bell, w_bell = run_qasm_async(api_key, f"Stage9_C{c:02d}_Bell2Q", BELL_QASM, 30)
         jobs_ok += 1
         qr_bell = extract_qasm_result(j_bell)
         cnt_bell = parse_dict(j_bell.get("counts")) or parse_dict(qr_bell.get("counts")) or parse_dict(parse_dict(j_bell.get("result")).get("counts"))
@@ -224,7 +224,7 @@ def main() -> int:
             "POST",
             "/v1/solve/qubo?sync=false",
             api_key,
-            {"name": f"Stage10_C{c:02d}_MaxCut336", "matrix": qubo_mat, "n_vars": n, "shots": 15, "device_id": DEVICE_ID},
+            attach_device_id({"name": f"Stage9_C{c:02d}_MaxCut336", "matrix": qubo_mat, "n_vars": n, "shots": 15}, DEVICE_ID),
             timeout=60,
         )
         j_qubo = poll_job(api_key, sub_q["job_id"], timeout_s=180.0)
@@ -375,7 +375,7 @@ def main() -> int:
         "stage": 9,
         "name": "Longitudinal Stability, Drift & IEEE P3329 Energy-to-Solution",
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "device_id": DEVICE_ID,
+        "device_id": DEVICE_ID or "auto",
         "api_base": API_BASE,
         "total_wall_s": round(total_wall_s, 2),
         "summary": summary,

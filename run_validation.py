@@ -101,7 +101,7 @@ def main() -> int:
     print("  OJANVU PLANCK 2 HARDWARE VALIDATION SUITE")
     print("=" * 80)
     print(f"  API Base     : {get_api_base()}")
-    print(f"  Device ID    : {get_device_id()}")
+    print(f"  Device       : {get_device_id() or 'auto (cloud queue)'}")
     print(f"  Results Dir  : {results_dir}")
     print(f"  External Dir : {get_external_dir()}")
     print(f"  Python       : {py_exe}")

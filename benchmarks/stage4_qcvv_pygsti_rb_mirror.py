@@ -37,7 +37,7 @@ REPO_DIR = Path(__file__).resolve().parent.parent
 if str(REPO_DIR) not in sys.path:
     sys.path.insert(0, str(REPO_DIR))
 
-from lib.config import get_api_base, get_device_id, get_results_dir, load_api_key, get_ssl_context
+from lib.config import get_api_base, get_device_id, get_results_dir, load_api_key, get_ssl_context, attach_device_id, select_online_device
 SSL_CTX = get_ssl_context()
 
 API_BASE = get_api_base()
@@ -89,14 +89,7 @@ def http_post_json(path: str, payload: Dict[str, Any], timeout: float = 60.0) ->
 
 def verify_device_online() -> Dict[str, Any]:
     devs = http_get_json("/v1/devices").get("devices", [])
-    target = next((d for d in devs if d.get("id") == DEVICE_ID), None)
-    if not target:
-        raise RuntimeError(f"Device {DEVICE_ID} not found in /v1/devices")
-    if target.get("status") != "ONLINE" or target.get("optical_status") != "PASS":
-        raise RuntimeError(
-            f"Device {DEVICE_ID} not ready: status={target.get('status')}, optical={target.get('optical_status')}"
-        )
-    return target
+    return select_online_device(devs, DEVICE_ID)
 
 
 def extract_qasm_telemetry(job_res: Dict[str, Any]) -> Tuple[Dict[str, int], Dict[str, Any]]:
@@ -121,7 +114,7 @@ def submit_qasm(name: str, circuit: str, shots: int, timeout_s: float = 240.0) -
     t0 = time.time()
     sub = http_post_json(
         "/v1/jobs",
-        {"name": name, "circuit": circuit, "shots": shots, "device_id": DEVICE_ID},
+        attach_device_id({"name": name, "circuit": circuit, "shots": shots}, DEVICE_ID),
         timeout=60.0,
     )
     job_id = sub["job_id"]
@@ -188,7 +181,7 @@ def run_4_1_pygsti_gst(reuse_recent_gst: bool = False) -> Dict[str, Any]:
                     j_name.startswith("Stage4-GST-")
                     and j_name not in recent_by_name
                     and j.get("status") == "COMPLETED"
-                    and j.get("device_id") == DEVICE_ID
+                    and (not DEVICE_ID or j.get("device_id") == DEVICE_ID)
                     and int(j.get("shots") or 0) == 40
                     and j.get("counts")
                 ):
@@ -621,7 +614,7 @@ def main() -> int:
     print("=" * 80, flush=True)
 
     dev = verify_device_online()
-    print(f"[OK] Device {dev['name']} ({DEVICE_ID}) is ONLINE | optical_status={dev['optical_status']}", flush=True)
+    print(f"[OK] Device {dev['name']} ({dev.get('id')}) is ONLINE | optical_status={dev['optical_status']}", flush=True)
 
     t0 = time.time()
     s41 = run_4_1_pygsti_gst(reuse_recent_gst=args.reuse_recent_gst)
@@ -634,7 +627,7 @@ def main() -> int:
     report = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "api_base": API_BASE,
-        "device_id": DEVICE_ID,
+        "device_id": dev.get("id"),
         "total_runtime_s": runtime_s,
         "sub_4_1_pygsti_gst": s41,
         "sub_4_2_clifford_rb": s42,

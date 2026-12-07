@@ -3,6 +3,7 @@
 import os
 import ssl
 from pathlib import Path
+from typing import Any, Dict, List, Optional
 
 REPO_DIR = Path(__file__).resolve().parent.parent
 
@@ -11,8 +12,36 @@ def get_api_base() -> str:
     return os.environ.get("OJANVU_API_BASE", "https://api.ojanvu.com").rstrip("/")
 
 
-def get_device_id() -> str:
-    return os.environ.get("OJANVU_DEVICE_ID", "qpu_254f9eac3455")
+def get_device_id() -> Optional[str]:
+    val = os.environ.get("OJANVU_DEVICE_ID", "").strip()
+    return val or None
+
+
+def attach_device_id(payload: Dict[str, Any], device_id: Optional[str]) -> Dict[str, Any]:
+    out = dict(payload)
+    if device_id:
+        out["device_id"] = device_id
+    return out
+
+
+def select_online_device(devices: List[Dict[str, Any]], device_id: Optional[str] = None) -> Dict[str, Any]:
+    if device_id:
+        target = next((d for d in devices if d.get("id") == device_id), None)
+        if not target:
+            raise RuntimeError(f"Device {device_id} not found in /v1/devices")
+        if target.get("status") != "ONLINE" or target.get("optical_status") != "PASS":
+            raise RuntimeError(
+                f"Device {device_id} not ready: status={target.get('status')}, optical={target.get('optical_status')}"
+            )
+        return target
+
+    target = next(
+        (d for d in devices if d.get("status") == "ONLINE" and d.get("optical_status") == "PASS"),
+        None,
+    )
+    if not target:
+        raise RuntimeError("No ONLINE device with optical_status=PASS found in /v1/devices")
+    return target
 
 
 def get_results_dir() -> Path:

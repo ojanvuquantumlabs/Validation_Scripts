@@ -17,7 +17,7 @@ REPO_DIR = Path(__file__).resolve().parent.parent
 if str(REPO_DIR) not in sys.path:
     sys.path.insert(0, str(REPO_DIR))
 
-from lib.config import get_api_base, get_device_id, get_results_dir, load_api_key, get_ssl_context
+from lib.config import get_api_base, get_device_id, get_results_dir, load_api_key, get_ssl_context, attach_device_id, select_online_device
 SSL_CTX = get_ssl_context()
 
 API_BASE = get_api_base()
@@ -267,14 +267,16 @@ def solve_hamiltonian_cloud(api_key: str, name: str, h00: float, h11: float, v: 
         "POST",
         "/v1/solve/hamiltonian",
         api_key,
-        {
+        attach_device_id(
+{
             "name": name,
             "h00": float(h00),
             "h11": float(h11),
             "v": float(v),
             "iterations": iterations,
-            "device_id": DEVICE_ID,
         },
+            DEVICE_ID,
+        ),
         timeout=120,
     )
     dt = time.perf_counter() - t0
@@ -412,14 +414,16 @@ def main() -> int:
         "POST",
         "/v1/solve/fep",
         api_key,
-        {
+        attach_device_id(
+{
             "name": "Stage8_Analytical_TI_Control",
             "state_a": sa,
             "state_b": sb,
             "n_windows": 11,
             "shots_per_window": 40,
-            "device_id": DEVICE_ID,
         },
+            DEVICE_ID,
+        ),
         timeout=120,
     )
     fep_dt = time.perf_counter() - t0
@@ -456,7 +460,7 @@ def main() -> int:
         "stage": 8,
         "name": "Multi-Molecule Ab Initio Quantum Chemistry VQE & Analytical TI Control",
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "device_id": DEVICE_ID,
+        "device_id": DEVICE_ID or "auto",
         "api_base": API_BASE,
         "total_wall_s": round(total_wall_s, 2),
         "summary": {

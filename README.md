@@ -69,7 +69,7 @@ pip install -r requirements.txt
 
 ## Running Tests
 
-Export your validator API key first:
+Export your validator API key (or copy `.env.example` to `.env`, which is gitignored):
 
 ```bash
 export OJANVU_API_KEY="your_api_key_here"
@@ -93,7 +93,7 @@ Run all 9 stages sequentially:
 python3 run_validation.py --stages all --stop-on-fail
 ```
 
-Stages must run sequentially because `OJANVU_DEVICE_ID` (`qpu_254f9eac3455` by default) points to a single physical bench. Do not launch parallel terminals against the same device.
+Stages must run sequentially because queued jobs execute on a single physical bench. Do not launch parallel terminals against the same API endpoint.
 
 You can also run any stage directly:
 
@@ -107,7 +107,7 @@ python3 benchmarks/stage4_qcvv_pygsti_rb_mirror.py
 | :--- | :--- | :--- |
 | `OJANVU_API_KEY` | required | Validator API key (can also live in `./.env` or `OJANVU_ENV_FILE`) |
 | `OJANVU_API_BASE` | `https://api.ojanvu.com` | Cloud API base URL |
-| `OJANVU_DEVICE_ID` | `qpu_254f9eac3455` | Target QPU device ID |
+| `OJANVU_DEVICE_ID` | `auto` | Optional: pin a specific device ID instead of using automatic cloud routing |
 | `OJANVU_RESULTS_DIR` | `./results` | Directory for generated JSON and RNG binary files |
 | `OJANVU_EXTERNAL_DIR` | `./external_benchmarks` | Location of cloned third-party benchmark suites |
 

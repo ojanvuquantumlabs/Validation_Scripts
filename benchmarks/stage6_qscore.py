@@ -23,7 +23,7 @@ REPO_DIR = Path(__file__).resolve().parent.parent
 if str(REPO_DIR) not in sys.path:
     sys.path.insert(0, str(REPO_DIR))
 
-from lib.config import get_api_base, get_device_id, get_external_dir, get_results_dir, load_api_key, get_ssl_context
+from lib.config import get_api_base, get_device_id, get_external_dir, get_results_dir, load_api_key, get_ssl_context, attach_device_id, select_online_device
 SSL_CTX = get_ssl_context()
 
 API_BASE = get_api_base()
@@ -76,14 +76,7 @@ def http_post_json(path: str, payload: Dict[str, Any], timeout: float = 60.0) ->
 
 def verify_device_online() -> Dict[str, Any]:
     devs = http_get_json("/v1/devices").get("devices", [])
-    target = next((d for d in devs if d.get("id") == DEVICE_ID), None)
-    if not target:
-        raise RuntimeError(f"Device {DEVICE_ID} not found in /v1/devices")
-    if target.get("status") != "ONLINE" or target.get("optical_status") != "PASS":
-        raise RuntimeError(
-            f"Device {DEVICE_ID} not ready: status={target.get('status')}, optical={target.get('optical_status')}"
-        )
-    return target
+    return select_online_device(devs, DEVICE_ID)
 
 
 def submit_qubo_cloud(name: str, Q: List[List[float]], shots: int, timeout_s: float = 180.0) -> Tuple[List[int], float, str, Any, str, float]:
@@ -91,7 +84,7 @@ def submit_qubo_cloud(name: str, Q: List[List[float]], shots: int, timeout_s: fl
     t0 = time.time()
     sub = http_post_json(
         "/v1/solve/qubo?sync=false",
-        {"name": name, "matrix": Q, "n_vars": n, "shots": shots, "device_id": DEVICE_ID},
+        attach_device_id({"name": name, "matrix": Q, "n_vars": n, "shots": shots}, DEVICE_ID),
         timeout=60.0,
     )
     job_id = sub["job_id"]
@@ -350,7 +343,7 @@ def main() -> int:
     print("=" * 80, flush=True)
 
     dev = verify_device_online()
-    print(f"[OK] Device {dev['name']} ({DEVICE_ID}) is ONLINE | optical_status={dev['optical_status']}", flush=True)
+    print(f"[OK] Device {dev['name']} ({dev.get('id')}) is ONLINE | optical_status={dev['optical_status']}", flush=True)
 
     t0 = time.time()
     s61 = run_6_1_maxcut_qscore()
@@ -360,7 +353,7 @@ def main() -> int:
     report = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "api_base": API_BASE,
-        "device_id": DEVICE_ID,
+        "device_id": dev.get("id"),
         "tno_qscore_repo_present": EXT_QSCORE_DIR.exists(),
         "total_runtime_s": runtime_s,
         "sub_6_1_maxcut_qscore": s61,
