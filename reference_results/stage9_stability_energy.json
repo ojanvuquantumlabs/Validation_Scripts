@@ -1,0 +1,346 @@
+{
+  "stage": 9,
+  "name": "Longitudinal Stability, Drift & IEEE P3329 Energy-to-Solution",
+  "timestamp_utc": "2026-12-07T04:00:59Z",
+  "device_id": "qpu_254f9eac3455",
+  "api_base": "https://api.ojanvu.com",
+  "total_wall_s": 307.04,
+  "summary": {
+    "jobs_attempted": 30,
+    "jobs_succeeded": 30,
+    "cloud_success_rate_pct": 100.0,
+    "born90_p1_mean": 0.5075,
+    "born90_p1_std": 0.0716,
+    "born90_drift_slope_per_cycle": 0.019242,
+    "bell_parity_mean": 1.0,
+    "bell_parity_min": 1.0,
+    "bell_parity_std": 0.0,
+    "bell_drift_slope_per_cycle": 0.0,
+    "maxcut336_edges": 28122,
+    "maxcut336_cut_mean": 15246.3,
+    "maxcut336_cut_min": 15231,
+    "maxcut336_cut_max": 15261,
+    "maxcut336_cut_std": 11.66,
+    "maxcut336_cut_cv_pct": 0.0765,
+    "maxcut336_max_energy_diff": 0.0,
+    "maxcut336_hw_ms_mean": 4615.7,
+    "maxcut336_hw_ms_std": 4.24,
+    "maxcut336_hw_ms_cv_pct": 0.0919,
+    "maxcut336_cloud_s_mean": 9.249,
+    "throughput_hw_solves_per_hr": 779.9,
+    "throughput_cloud_solves_per_hr": 389.2,
+    "ieee_p3329_energy": {
+      "psu_name": "Mean Well LRS-50-5 (5V/10A, 50W nameplate max)",
+      "measurement_method": "Analytical envelope from measured HW solve duration x PSU nameplate ceiling (exact wall Watts requires inline AC meter)",
+      "mean_hw_solve_s_336": 4.6157,
+      "upper_bound_j_per_solve_at_50w": 230.78,
+      "nominal_j_per_solve_15_to_25w": [
+        69.24,
+        115.39
+      ],
+      "upper_bound_wh_per_1000_solves": 64.11
+    }
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "born90": {
+        "job_id": "oj_job_297e0dcff94b46f6",
+        "p1": 0.475,
+        "shots": 40,
+        "faults_rejected": 34,
+        "hw_ms": 5136.0,
+        "cloud_s": 8.124
+      },
+      "bell2q": {
+        "job_id": "oj_job_17fa5a6041ee4432",
+        "parity": 1.0,
+        "shots": 30,
+        "faults_rejected": 45,
+        "hw_ms": 6692.0,
+        "cloud_s": 8.828
+      },
+      "maxcut_336": {
+        "job_id": "oj_job_ff7185c51e214b1a",
+        "cut": 15233,
+        "edges": 28122,
+        "cut_ratio": 0.54168,
+        "energy_reported": -15233.0,
+        "energy_verified": -15233.0,
+        "energy_abs_diff": 0.0,
+        "hw_ms": 4621.0,
+        "cloud_s": 9.091
+      }
+    },
+    {
+      "cycle": 2,
+      "born90": {
+        "job_id": "oj_job_04a6fe6afcd64755",
+        "p1": 0.475,
+        "shots": 40,
+        "faults_rejected": 35,
+        "hw_ms": 5135.0,
+        "cloud_s": 6.611
+      },
+      "bell2q": {
+        "job_id": "oj_job_2c7495a56b674f47",
+        "parity": 1.0,
+        "shots": 30,
+        "faults_rejected": 44,
+        "hw_ms": 6622.0,
+        "cloud_s": 8.836
+      },
+      "maxcut_336": {
+        "job_id": "oj_job_b2d61f114cf449ad",
+        "cut": 15260,
+        "edges": 28122,
+        "cut_ratio": 0.54264,
+        "energy_reported": -15260.0,
+        "energy_verified": -15260.0,
+        "energy_abs_diff": 0.0,
+        "hw_ms": 4608.0,
+        "cloud_s": 9.027
+      }
+    },
+    {
+      "cycle": 3,
+      "born90": {
+        "job_id": "oj_job_dbf43be04776425d",
+        "p1": 0.375,
+        "shots": 40,
+        "faults_rejected": 35,
+        "hw_ms": 5135.0,
+        "cloud_s": 6.595
+      },
+      "bell2q": {
+        "job_id": "oj_job_a2819326dd77449f",
+        "parity": 1.0,
+        "shots": 30,
+        "faults_rejected": 47,
+        "hw_ms": 6727.0,
+        "cloud_s": 8.843
+      },
+      "maxcut_336": {
+        "job_id": "oj_job_febf9f9bebec40e0",
+        "cut": 15246,
+        "edges": 28122,
+        "cut_ratio": 0.54214,
+        "energy_reported": -15246.0,
+        "energy_verified": -15246.0,
+        "energy_abs_diff": 0.0,
+        "hw_ms": 4615.0,
+        "cloud_s": 9.152
+      }
+    },
+    {
+      "cycle": 4,
+      "born90": {
+        "job_id": "oj_job_69420a51fbbc42b9",
+        "p1": 0.45,
+        "shots": 40,
+        "faults_rejected": 35,
+        "hw_ms": 5135.0,
+        "cloud_s": 6.687
+      },
+      "bell2q": {
+        "job_id": "oj_job_c58efc142a64466c",
+        "parity": 1.0,
+        "shots": 30,
+        "faults_rejected": 42,
+        "hw_ms": 6572.0,
+        "cloud_s": 8.76
+      },
+      "maxcut_336": {
+        "job_id": "oj_job_f1365e85025546db",
+        "cut": 15233,
+        "edges": 28122,
+        "cut_ratio": 0.54168,
+        "energy_reported": -15233.0,
+        "energy_verified": -15233.0,
+        "energy_abs_diff": 0.0,
+        "hw_ms": 4616.0,
+        "cloud_s": 9.125
+      }
+    },
+    {
+      "cycle": 5,
+      "born90": {
+        "job_id": "oj_job_58b75abb289d4742",
+        "p1": 0.55,
+        "shots": 40,
+        "faults_rejected": 35,
+        "hw_ms": 5135.0,
+        "cloud_s": 6.722
+      },
+      "bell2q": {
+        "job_id": "oj_job_66cffe000ea0458f",
+        "parity": 1.0,
+        "shots": 30,
+        "faults_rejected": 42,
+        "hw_ms": 6551.0,
+        "cloud_s": 8.801
+      },
+      "maxcut_336": {
+        "job_id": "oj_job_931570e970654f0c",
+        "cut": 15240,
+        "edges": 28122,
+        "cut_ratio": 0.54192,
+        "energy_reported": -15240.0,
+        "energy_verified": -15240.0,
+        "energy_abs_diff": 0.0,
+        "hw_ms": 4613.0,
+        "cloud_s": 9.085
+      }
+    },
+    {
+      "cycle": 6,
+      "born90": {
+        "job_id": "oj_job_b06c55f2c9e34951",
+        "p1": 0.475,
+        "shots": 40,
+        "faults_rejected": 35,
+        "hw_ms": 5136.0,
+        "cloud_s": 6.584
+      },
+      "bell2q": {
+        "job_id": "oj_job_82ca8becfcc144fd",
+        "parity": 1.0,
+        "shots": 30,
+        "faults_rejected": 35,
+        "hw_ms": 6361.0,
+        "cloud_s": 8.882
+      },
+      "maxcut_336": {
+        "job_id": "oj_job_0cfa3af2d21d40db",
+        "cut": 15261,
+        "edges": 28122,
+        "cut_ratio": 0.54267,
+        "energy_reported": -15261.0,
+        "energy_verified": -15261.0,
+        "energy_abs_diff": 0.0,
+        "hw_ms": 4614.0,
+        "cloud_s": 9.066
+      }
+    },
+    {
+      "cycle": 7,
+      "born90": {
+        "job_id": "oj_job_860a0820f3f44a15",
+        "p1": 0.525,
+        "shots": 40,
+        "faults_rejected": 35,
+        "hw_ms": 5135.0,
+        "cloud_s": 6.686
+      },
+      "bell2q": {
+        "job_id": "oj_job_8816ef75ce834d58",
+        "parity": 1.0,
+        "shots": 30,
+        "faults_rejected": 38,
+        "hw_ms": 6432.0,
+        "cloud_s": 8.833
+      },
+      "maxcut_336": {
+        "job_id": "oj_job_15536e32aa6c4c8a",
+        "cut": 15231,
+        "edges": 28122,
+        "cut_ratio": 0.5416,
+        "energy_reported": -15231.0,
+        "energy_verified": -15231.0,
+        "energy_abs_diff": 0.0,
+        "hw_ms": 4613.0,
+        "cloud_s": 9.197
+      }
+    },
+    {
+      "cycle": 8,
+      "born90": {
+        "job_id": "oj_job_b6b2ff6746e54609",
+        "p1": 0.525,
+        "shots": 40,
+        "faults_rejected": 35,
+        "hw_ms": 5135.0,
+        "cloud_s": 6.669
+      },
+      "bell2q": {
+        "job_id": "oj_job_a05db9e2dc314fbc",
+        "parity": 1.0,
+        "shots": 30,
+        "faults_rejected": 40,
+        "hw_ms": 6517.0,
+        "cloud_s": 8.85
+      },
+      "maxcut_336": {
+        "job_id": "oj_job_e1138e0956d44457",
+        "cut": 15256,
+        "edges": 28122,
+        "cut_ratio": 0.54249,
+        "energy_reported": -15256.0,
+        "energy_verified": -15256.0,
+        "energy_abs_diff": 0.0,
+        "hw_ms": 4614.0,
+        "cloud_s": 9.037
+      }
+    },
+    {
+      "cycle": 9,
+      "born90": {
+        "job_id": "oj_job_39044d120e3647d6",
+        "p1": 0.575,
+        "shots": 40,
+        "faults_rejected": 35,
+        "hw_ms": 5135.0,
+        "cloud_s": 6.626
+      },
+      "bell2q": {
+        "job_id": "oj_job_6aa2d9dac0904895",
+        "parity": 1.0,
+        "shots": 30,
+        "faults_rejected": 41,
+        "hw_ms": 6516.0,
+        "cloud_s": 8.845
+      },
+      "maxcut_336": {
+        "job_id": "oj_job_d7be6fa5a7114ab7",
+        "cut": 15261,
+        "edges": 28122,
+        "cut_ratio": 0.54267,
+        "energy_reported": -15261.0,
+        "energy_verified": -15261.0,
+        "energy_abs_diff": 0.0,
+        "hw_ms": 4623.0,
+        "cloud_s": 9.141
+      }
+    },
+    {
+      "cycle": 10,
+      "born90": {
+        "job_id": "oj_job_996e7a129e364038",
+        "p1": 0.65,
+        "shots": 40,
+        "faults_rejected": 36,
+        "hw_ms": 5135.0,
+        "cloud_s": 6.704
+      },
+      "bell2q": {
+        "job_id": "oj_job_a78a6483d97a45e5",
+        "parity": 1.0,
+        "shots": 30,
+        "faults_rejected": 46,
+        "hw_ms": 6711.0,
+        "cloud_s": 8.881
+      },
+      "maxcut_336": {
+        "job_id": "oj_job_8ee4228e00c84f46",
+        "cut": 15242,
+        "edges": 28122,
+        "cut_ratio": 0.542,
+        "energy_reported": -15242.0,
+        "energy_verified": -15242.0,
+        "energy_abs_diff": 0.0,
+        "hw_ms": 4620.0,
+        "cloud_s": 10.565
+      }
+    }
+  ]
+}

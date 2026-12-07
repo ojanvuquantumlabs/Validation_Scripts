@@ -1,0 +1,9 @@
+.venv/
+external_benchmarks/
+results/*.json
+results/*.bin
+__pycache__/
+*.pyc
+standard_gst_checkpoints/
+.env
+.DS_Store

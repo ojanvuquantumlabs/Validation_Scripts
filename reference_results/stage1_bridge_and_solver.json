@@ -1,0 +1,105 @@
+{
+  "timestamp_utc": "2026-12-07T02:42:32.797297+00:00",
+  "api_base": "https://api.ojanvu.com",
+  "studio_url": "https://studio.ojanvu.com/",
+  "device_id": "qpu_254f9eac3455",
+  "stage1_passed": true,
+  "checks": [
+    {
+      "name": "1.1 Device & Studio Deployment",
+      "passed": true,
+      "device": {
+        "id": "qpu_254f9eac3455",
+        "name": "alpha",
+        "lab_id": "lab_46c009ed17e8",
+        "serial_port": "COM3",
+        "os_type": "windows",
+        "status": "ONLINE",
+        "optical_status": "PASS",
+        "total_jobs": 5506,
+        "last_heartbeat": "2026-12-07T02:41:53Z",
+        "is_physically_present": true
+      },
+      "studio_asset_version": "app.js?v=85",
+      "expected_studio_asset_version": "app.js?v=85"
+    },
+    {
+      "name": "1.2 Bell-2Q Pure Optical & qec_telemetry",
+      "passed": true,
+      "job_id": "oj_job_b8b3d74d43ee4c2c",
+      "status": "COMPLETED",
+      "wall_s": 10.757,
+      "architecture": "HYBRID_CQO_MBQC_ADAPTIVE",
+      "qec_enabled": true,
+      "qec_telemetry": {
+        "measurements": 80,
+        "chromatic_faults_rejected": 12,
+        "gkp_syndromes_in_voronoi": 40,
+        "mean_abs_delta_q": 0.34687,
+        "mean_s1": 0.69458,
+        "mean_s2": 0.8929
+      },
+      "counts": {
+        "11": 12,
+        "00": 28
+      },
+      "bell_parity": 1.0,
+      "hw_elapsed_ms": 8509
+    },
+    {
+      "name": "1.3 Cloud Native N=32 QUBO",
+      "n": 32,
+      "shots": 20,
+      "passed": true,
+      "job_id": "oj_job_73cb4f8b32244258",
+      "status": "COMPLETED",
+      "cloud_wall_s": 7.069,
+      "raw_command": "QUBO_DMAMEM_336 32 20 30",
+      "solver": "ON_BOARD_TEENSY_DMAMEM_336",
+      "m_edges": 249,
+      "reported_energy": -161.0,
+      "verified_scalar_energy": -161.0,
+      "energy_abs_diff": 0.0,
+      "cut_value": 161,
+      "atos_beta": 1.1328,
+      "hw_time_ms": 4820
+    },
+    {
+      "name": "1.4 Cloud Native N=32 Ising Spin-Glass",
+      "n": 32,
+      "shots": 20,
+      "passed": true,
+      "job_id": "oj_job_9f31b3cb03464d05",
+      "status": "COMPLETED",
+      "cloud_wall_s": 6.905,
+      "raw_command": "QUBO_DMAMEM_336 32 20 30",
+      "solver": "ON_BOARD_TEENSY_DMAMEM_336",
+      "reported_energy": -119.144,
+      "verified_scalar_energy": -119.144,
+      "energy_abs_diff": 0.0,
+      "sa_ref_energy": -119.144,
+      "sa_ref_ms": 74.24,
+      "gap_vs_sa_pct": 0.0,
+      "magnetization": 0.0625,
+      "hw_time_ms": 4820
+    },
+    {
+      "name": "1.5 Cloud Native N=336 QUBO",
+      "n": 336,
+      "shots": 15,
+      "passed": true,
+      "job_id": "oj_job_a8d4251b50d94797",
+      "status": "COMPLETED",
+      "cloud_wall_s": 11.221,
+      "raw_command": "QUBO_DMAMEM_336 336 15 30",
+      "solver": "ON_BOARD_TEENSY_DMAMEM_336",
+      "m_edges": 28019,
+      "reported_energy": -15179.0,
+      "verified_scalar_energy": -15179.0,
+      "energy_abs_diff": 0.0,
+      "cut_value": 15179,
+      "atos_beta": 1.0668,
+      "hw_time_ms": 4623
+    }
+  ]
+}

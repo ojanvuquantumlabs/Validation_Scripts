@@ -1,0 +1,758 @@
+{
+  "timestamp_utc": "2026-12-07T02:51:13.716753+00:00",
+  "api_base": "https://api.ojanvu.com",
+  "device_id": "qpu_254f9eac3455",
+  "total_runtime_s": 520.39,
+  "sub_2_1_spam": {
+    "shots_per_state": 200,
+    "spam_0": {
+      "job_id": "oj_job_092b9fb1ac9f4816",
+      "counts": {
+        "0": 199,
+        "1": 1
+      },
+      "p0_given_0": 0.995,
+      "p1_given_0": 0.005,
+      "qec_telemetry": {
+        "measurements": 200,
+        "chromatic_faults_rejected": 200,
+        "gkp_syndromes_in_voronoi": 0,
+        "mean_abs_delta_q": 0.00046,
+        "mean_s1": 1.94639,
+        "mean_s2": 1.94741
+      },
+      "wall_s": 16.951
+    },
+    "spam_1": {
+      "job_id": "oj_job_5f349d950e104c2b",
+      "counts": {
+        "1": 200
+      },
+      "p1_given_1": 1.0,
+      "p0_given_1": 0.0,
+      "qec_telemetry": {
+        "measurements": 200,
+        "chromatic_faults_rejected": 1,
+        "gkp_syndromes_in_voronoi": 0,
+        "mean_abs_delta_q": 0.00101,
+        "mean_s1": 0.00148,
+        "mean_s2": 0.00462
+      },
+      "wall_s": 24.076
+    },
+    "confusion_matrix": [
+      [
+        0.995,
+        0.005
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "assignment_fidelity_f_ro": 0.9975,
+    "readout_error": 0.0025,
+    "asymmetry": 0.005
+  },
+  "sub_2_2_born_sweep": {
+    "angles_deg": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165,
+      180
+    ],
+    "shots_per_point": 60,
+    "r2": 0.961172,
+    "rmse": 0.078265,
+    "mae": 0.06037,
+    "mean_signed_bias": -0.00641,
+    "max_abs_err": 0.166667,
+    "total_chromatic_faults_rejected": 549,
+    "points": [
+      {
+        "angle_deg": 0,
+        "job_id": "oj_job_3f8011e0fba84ed5",
+        "counts": {
+          "0": 60
+        },
+        "p1_measured": 0.0,
+        "p1_ideal": 0.0,
+        "signed_bias": 0.0,
+        "abs_err": 0.0,
+        "chromatic_faults_rejected": 0,
+        "mean_abs_delta_q": 8e-05,
+        "hw_ms": 4100,
+        "wall_s": 5.948
+      },
+      {
+        "angle_deg": 15,
+        "job_id": "oj_job_141d290b36ff4f17",
+        "counts": {
+          "0": 60
+        },
+        "p1_measured": 0.0,
+        "p1_ideal": 0.017037,
+        "signed_bias": -0.017037,
+        "abs_err": 0.017037,
+        "chromatic_faults_rejected": 0,
+        "mean_abs_delta_q": 0.00934,
+        "hw_ms": 8613,
+        "wall_s": 12.042
+      },
+      {
+        "angle_deg": 30,
+        "job_id": "oj_job_7625f840289d4af9",
+        "counts": {
+          "0": 60
+        },
+        "p1_measured": 0.0,
+        "p1_ideal": 0.066987,
+        "signed_bias": -0.066987,
+        "abs_err": 0.066987,
+        "chromatic_faults_rejected": 0,
+        "mean_abs_delta_q": 0.03392,
+        "hw_ms": 8613,
+        "wall_s": 10.396
+      },
+      {
+        "angle_deg": 45,
+        "job_id": "oj_job_87d78c29b2bf4abf",
+        "counts": {
+          "0": 57,
+          "1": 3
+        },
+        "p1_measured": 0.05,
+        "p1_ideal": 0.146447,
+        "signed_bias": -0.096447,
+        "abs_err": 0.096447,
+        "chromatic_faults_rejected": 12,
+        "mean_abs_delta_q": 0.08619,
+        "hw_ms": 8613,
+        "wall_s": 10.557
+      },
+      {
+        "angle_deg": 60,
+        "job_id": "oj_job_5e687040bd2e4b5b",
+        "counts": {
+          "0": 41,
+          "1": 19
+        },
+        "p1_measured": 0.316667,
+        "p1_ideal": 0.25,
+        "signed_bias": 0.066667,
+        "abs_err": 0.066667,
+        "chromatic_faults_rejected": 60,
+        "mean_abs_delta_q": 0.34714,
+        "hw_ms": 8613,
+        "wall_s": 11.364
+      },
+      {
+        "angle_deg": 75,
+        "job_id": "oj_job_827b622e66c34c92",
+        "counts": {
+          "0": 41,
+          "1": 19
+        },
+        "p1_measured": 0.316667,
+        "p1_ideal": 0.37059,
+        "signed_bias": -0.053924,
+        "abs_err": 0.053924,
+        "chromatic_faults_rejected": 57,
+        "mean_abs_delta_q": 0.57123,
+        "hw_ms": 7713,
+        "wall_s": 9.448
+      },
+      {
+        "angle_deg": 90,
+        "job_id": "oj_job_67abe4fae60042da",
+        "counts": {
+          "0": 40,
+          "1": 20
+        },
+        "p1_measured": 0.333333,
+        "p1_ideal": 0.5,
+        "signed_bias": -0.166667,
+        "abs_err": 0.166667,
+        "chromatic_faults_rejected": 60,
+        "mean_abs_delta_q": 0.80111,
+        "hw_ms": 7713,
+        "wall_s": 9.258
+      },
+      {
+        "angle_deg": 105,
+        "job_id": "oj_job_1b31152b184249c9",
+        "counts": {
+          "0": 15,
+          "1": 45
+        },
+        "p1_measured": 0.75,
+        "p1_ideal": 0.62941,
+        "signed_bias": 0.12059,
+        "abs_err": 0.12059,
+        "chromatic_faults_rejected": 60,
+        "mean_abs_delta_q": 0.65729,
+        "hw_ms": 7713,
+        "wall_s": 11.023
+      },
+      {
+        "angle_deg": 120,
+        "job_id": "oj_job_5d8361a4345743b5",
+        "counts": {
+          "0": 8,
+          "1": 52
+        },
+        "p1_measured": 0.866667,
+        "p1_ideal": 0.75,
+        "signed_bias": 0.116667,
+        "abs_err": 0.116667,
+        "chromatic_faults_rejected": 60,
+        "mean_abs_delta_q": 0.45137,
+        "hw_ms": 7713,
+        "wall_s": 10.382
+      },
+      {
+        "angle_deg": 135,
+        "job_id": "oj_job_3b93783ff4ee408a",
+        "counts": {
+          "0": 7,
+          "1": 53
+        },
+        "p1_measured": 0.883333,
+        "p1_ideal": 0.853553,
+        "signed_bias": 0.02978,
+        "abs_err": 0.02978,
+        "chromatic_faults_rejected": 60,
+        "mean_abs_delta_q": 0.25565,
+        "hw_ms": 7713,
+        "wall_s": 11.285
+      },
+      {
+        "angle_deg": 150,
+        "job_id": "oj_job_111314aa734f4120",
+        "counts": {
+          "0": 6,
+          "1": 54
+        },
+        "p1_measured": 0.9,
+        "p1_ideal": 0.933013,
+        "signed_bias": -0.033013,
+        "abs_err": 0.033013,
+        "chromatic_faults_rejected": 60,
+        "mean_abs_delta_q": 0.12605,
+        "hw_ms": 7713,
+        "wall_s": 10.507
+      },
+      {
+        "angle_deg": 165,
+        "job_id": "oj_job_e6fcc7407ebc4179",
+        "counts": {
+          "1": 60
+        },
+        "p1_measured": 1.0,
+        "p1_ideal": 0.982963,
+        "signed_bias": 0.017037,
+        "abs_err": 0.017037,
+        "chromatic_faults_rejected": 60,
+        "mean_abs_delta_q": 0.03469,
+        "hw_ms": 7713,
+        "wall_s": 10.906
+      },
+      {
+        "angle_deg": 180,
+        "job_id": "oj_job_2f570e089a98427c",
+        "counts": {
+          "1": 60
+        },
+        "p1_measured": 1.0,
+        "p1_ideal": 1.0,
+        "signed_bias": 0.0,
+        "abs_err": 0.0,
+        "chromatic_faults_rejected": 60,
+        "mean_abs_delta_q": 0.00149,
+        "hw_ms": 6510,
+        "wall_s": 9.164
+      }
+    ]
+  },
+  "sub_2_3_hadamard_bitstream": {
+    "n_raw_bits": 2048,
+    "raw_ones": 943,
+    "raw_p1": 0.460449,
+    "n_vn_bits": 507,
+    "vn_ones": 270,
+    "vn_p1": 0.532544,
+    "raw_1byte_per_bit_file": "results/stage2_raw_optical_2048bits_1byte_per_bit.bin",
+    "raw_packed_file": "results/stage2_raw_optical_2048bits_packed.bin",
+    "vn_1byte_per_bit_file": "results/stage2_vn_debiased_bits.bin",
+    "aggregate_qec_telemetry": {
+      "total_measurements": 2048,
+      "chromatic_faults_rejected": 1875,
+      "gkp_syndromes_in_voronoi": 2048
+    },
+    "blocks": [
+      {
+        "block": 1,
+        "job_id": "oj_job_31474c7f582d4c0a",
+        "ones": 58,
+        "zeros": 70,
+        "hw_ms": 16479,
+        "wall_s": 18.998,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 126,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.80052,
+          "mean_s1": 0.94541,
+          "mean_s2": 0.90707
+        }
+      },
+      {
+        "block": 2,
+        "job_id": "oj_job_85b48d97beb24837",
+        "ones": 52,
+        "zeros": 76,
+        "hw_ms": 16479,
+        "wall_s": 17.943,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 128,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.78117,
+          "mean_s1": 0.91938,
+          "mean_s2": 0.85282
+        }
+      },
+      {
+        "block": 3,
+        "job_id": "oj_job_6facc60ff0e94ee7",
+        "ones": 48,
+        "zeros": 80,
+        "hw_ms": 16479,
+        "wall_s": 18.086,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 128,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.77082,
+          "mean_s1": 0.90256,
+          "mean_s2": 0.84253
+        }
+      },
+      {
+        "block": 4,
+        "job_id": "oj_job_ca7dd33f6cbc446b",
+        "ones": 58,
+        "zeros": 70,
+        "hw_ms": 16479,
+        "wall_s": 18.296,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 128,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.76821,
+          "mean_s1": 0.89836,
+          "mean_s2": 0.83951
+        }
+      },
+      {
+        "block": 5,
+        "job_id": "oj_job_eb23c57dee3546c0",
+        "ones": 71,
+        "zeros": 57,
+        "hw_ms": 16479,
+        "wall_s": 18.007,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 128,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.76266,
+          "mean_s1": 0.88623,
+          "mean_s2": 0.83812
+        }
+      },
+      {
+        "block": 6,
+        "job_id": "oj_job_9531a0c292234c95",
+        "ones": 69,
+        "zeros": 59,
+        "hw_ms": 16479,
+        "wall_s": 19.679,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 90,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.79948,
+          "mean_s1": 0.52944,
+          "mean_s2": 0.53413
+        }
+      },
+      {
+        "block": 7,
+        "job_id": "oj_job_f9afd3d35ade4b48",
+        "ones": 61,
+        "zeros": 67,
+        "hw_ms": 16479,
+        "wall_s": 18.008,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 103,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.78542,
+          "mean_s1": 0.67533,
+          "mean_s2": 0.65046
+        }
+      },
+      {
+        "block": 8,
+        "job_id": "oj_job_fbd7ff8a17cd4865",
+        "ones": 53,
+        "zeros": 75,
+        "hw_ms": 16479,
+        "wall_s": 17.932,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 112,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.787,
+          "mean_s1": 0.92835,
+          "mean_s2": 0.9304
+        }
+      },
+      {
+        "block": 9,
+        "job_id": "oj_job_1da9b6f2254a460b",
+        "ones": 60,
+        "zeros": 68,
+        "hw_ms": 16478,
+        "wall_s": 17.834,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 119,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.78052,
+          "mean_s1": 0.83347,
+          "mean_s2": 0.81379
+        }
+      },
+      {
+        "block": 10,
+        "job_id": "oj_job_ba7140d7acf5429e",
+        "ones": 45,
+        "zeros": 83,
+        "hw_ms": 16479,
+        "wall_s": 18.537,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 123,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.77658,
+          "mean_s1": 0.94485,
+          "mean_s2": 0.91758
+        }
+      },
+      {
+        "block": 11,
+        "job_id": "oj_job_8aec01bb9d3d4ea7",
+        "ones": 65,
+        "zeros": 63,
+        "hw_ms": 16479,
+        "wall_s": 21.624,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 118,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.7891,
+          "mean_s1": 0.94817,
+          "mean_s2": 0.90515
+        }
+      },
+      {
+        "block": 12,
+        "job_id": "oj_job_45bfc9ea61ee403b",
+        "ones": 56,
+        "zeros": 72,
+        "hw_ms": 16479,
+        "wall_s": 21.094,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 117,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.79287,
+          "mean_s1": 1.05482,
+          "mean_s2": 1.00913
+        }
+      },
+      {
+        "block": 13,
+        "job_id": "oj_job_c56c26ea70774229",
+        "ones": 65,
+        "zeros": 63,
+        "hw_ms": 16479,
+        "wall_s": 21.513,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 123,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.80122,
+          "mean_s1": 0.94367,
+          "mean_s2": 0.92939
+        }
+      },
+      {
+        "block": 14,
+        "job_id": "oj_job_925ada478bb34d60",
+        "ones": 64,
+        "zeros": 64,
+        "hw_ms": 16479,
+        "wall_s": 31.298,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 118,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.80612,
+          "mean_s1": 1.02014,
+          "mean_s2": 0.99755
+        }
+      },
+      {
+        "block": 15,
+        "job_id": "oj_job_9fe918a1f11a451e",
+        "ones": 57,
+        "zeros": 71,
+        "hw_ms": 16479,
+        "wall_s": 47.994,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 104,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.83288,
+          "mean_s1": 0.7737,
+          "mean_s2": 0.85275
+        }
+      },
+      {
+        "block": 16,
+        "job_id": "oj_job_74374377cf8e42e3",
+        "ones": 61,
+        "zeros": 67,
+        "hw_ms": 16479,
+        "wall_s": 20.131,
+        "qec_telemetry": {
+          "measurements": 128,
+          "chromatic_faults_rejected": 110,
+          "gkp_syndromes_in_voronoi": 128,
+          "mean_abs_delta_q": 0.83208,
+          "mean_s1": 0.96471,
+          "mean_s2": 1.0407
+        }
+      }
+    ]
+  },
+  "sub_2_4_nist_assessment": {
+    "official_sp800_90b_raw": {
+      "returncode": 0,
+      "mode": "-i",
+      "estimates": {
+        "most_common_value": 0.816221,
+        "collision": 0.508243,
+        "markov": 0.860828,
+        "t_tuple": 0.780415,
+        "lrs": 0.847408,
+        "h_original": 0.508243
+      },
+      "raw_stdout": "Opening file: 'results/stage2_raw_optical_2048bits_1byte_per_bit.bin' (SHA-256 hash d00adabca6399ec65e35dc52a7fa3d2f305f441d1a2e78ab131ab8a908be5e6d)\nLoaded 2048 samples of 2 distinct 1-bit-wide symbols\n\n*** Warning: data contains less than 1000000 samples ***\n\n\nRunning non-IID tests...\n\nRunning Most Common Value Estimate...\nLiteral MCV Estimate: mode = 1105, p-hat = 0.53955078125, p_u = 0.56792769703518775\n\tMost Common Value Estimate = 0.816221 / 1 bit(s)\n\nRunning Entropic Statistic Estimates (bit strings only)...\nLiteral Collision Estimate: X-bar = 2.4620938628158844, sigma-hat = 0.49886130177442406, p = 0.70307837601507128\n\tCollision Test Estimate = 0.508243 / 1 bit(s)\nLiteral Markov Estimate: P_0 = 0.53955078125, P_1 = 0.46044921875, P_0,0 = 0.55072463768115942, P_0,1 = 0.44927536231884058, P_1,0 = 0.52598091198303287, P_1,1 = 0.47401908801696713, p_max = 6.7719629350368794e-34\n\tMarkov Test Estimate = 0.860828 / 1 bit(s)\n\t*** Warning: not enough samples to run compression test (need more than 1000) ***\n\nRunning Tuple Estimates...\nLiteral t-Tuple Estimate: t = 6, p-hat_max = 0.5538990336988971474597, p_u = 0.5821992688384935998869\nLiteral LRS Estimate: u = 7, v = 22, p-hat = 0.52735876557191697, p_u = 0.55578223231872892\n\tT-Tuple Test Estimate = 0.780415 / 1 bit(s)\n\tLRS Test Estimate = 0.847408 / 1 bit(s)\n\nRunning Predictor Estimates...\n\t*** Warning: not enough samples to run multiMCW test (need more than 4096) ***\nLiteral Lag Prediction Estimate: N = 2047, Pglobal' = 0.53164787266435565 (C = 1030) Plocal can't affect result (r = 14)\n\tLag Prediction Test Estimate = 0.911457 / 1 bit(s)\nLiteral MultiMMC Prediction Estimate: N = 2046, Pglobal' = 0.56213951291853359 (C = 1092) Plocal can't affect result (r = 11)\n\tMulti Markov Model with Counting (MultiMMC) Prediction Test Estimate = 0.831000 / 1 bit(s)\nLiteral LZ78Y Prediction Estimate: N = 2031, Pglobal' = 0.56567975077360211 (C = 1091) Plocal can't affect result (r = 11)\n\tLZ78Y Prediction Test Estimate = 0.821943 / 1 bit(s)\n\nH_original: 0.508243"
+    },
+    "official_sp800_90b_vn": {
+      "returncode": 0,
+      "mode": "-c",
+      "estimates": {},
+      "raw_stdout": "Opening file: 'results/stage2_vn_debiased_bits.bin' (SHA-256 hash 22703f73c81239973f93350493cdc6756a147e720630474d33d06010dfbe7036)\nLoaded 507 samples of 2 distinct 1-bit-wide symbols\nNumber of Binary Symbols: 507\n\n*** Warning: data contains less than 1000000 samples ***\n\n\nRunning non-IID tests...\n\nRunning Most Common Value Estimate...\nBitstring MCV Estimate: mode = 270, p-hat = 0.53254437869822491, p_u = 0.58967775860750893\n\tMost Common Value Estimate (bit string) = 0.762001 / 1 bit(s)\n\nRunning Entropic Statistic Estimates (bit strings only)...\nBitstring Collision Estimate: X-bar = 2.4876847290640396, sigma-hat = 0.50108403191767281, p = 0.72683158765999112\n\tCollision Test Estimate (bit string) = 0.460307 / 1 bit(s)\nBitstring Markov Estimate: P_0 = 0.46745562130177515, P_1 = 0.53254437869822491, P_0,0 = 0.45147679324894513, P_0,1 = 0.54852320675105481, P_1,0 = 0.4795539033457249, P_1,1 = 0.5204460966542751, p_max = 5.0824928418862499e-37\n\tMarkov Test Estimate (bit string) = 0.941920 / 1 bit(s)\n\t*** Warning: not enough samples to run compression test (need more than 1000) ***\n\nRunning Tuple Estimates...\nBitstring t-Tuple Estimate: t = 4, p-hat_max = 0.5583948264724180043928, p_u = 0.615257803138957393152\nBitstring LRS Estimate: u = 5, v = 17, p-hat = 0.51071126532442801, p_u = 0.56795291591558084\n\tT-Tuple Test Estimate (bit string) = 0.700737 / 1 bit(s)\n\tLRS Test Estimate (bit string) = 0.816157 / 1 bit(s)\n\nRunning Predictor Estimates...\n\t*** Warning: not enough samples to run multiMCW test (need more than 4096) ***\nBitstring Lag Prediction Estimate: N = 506, Pglobal' = 0.57506173727923493 (C = 262) Plocal can't affect result (r = 9)\n\tLag Prediction Test Estimate (bit string) = 0.798211 / 1 bit(s)\nBitstring MultiMMC Prediction Estimate: N = 505, Pglobal' = 0.59188379486166265 (C = 270) Plocal can't affect result (r = 10)\n\tMulti Markov Model with Counting (MultiMMC) Prediction Test Estimate (bit string) = 0.756614 / 1 bit(s)\nBitstring LZ78Y Prediction Estimate: N = 490, Pglobal' = 0.5765695508003823 (C = 254) Plocal can't affect result (r = 10)\n\tLZ78Y Prediction Test Estimate (bit string) = 0.794433 / 1 bit(s)\n\nh': 0.460307"
+    },
+    "official_sp800_90b_vn_iid": {
+      "returncode": 0,
+      "mode": "-c",
+      "iid_passed": false,
+      "h_est": null,
+      "raw_stdout": "Opening file: 'results/stage2_vn_debiased_bits.bin' (SHA-256 hash 22703f73c81239973f93350493cdc6756a147e720630474d33d06010dfbe7036)\nLoaded 507 samples of 2 distinct 1-bit-wide symbols\nNumber of Binary samples: 507\n\n*** Warning: data contains less than 1000000 samples ***\n\nCalculating baseline statistics...\n\tRaw Mean: 0.532544\n\tMedian: 0.500000\n\tBinary: true\n\nBitstring MCV Estimate: mode = 270, p-hat = 0.53254437869822491, p_u = 0.58967775860750893\nh': 0.762001\nChi square independence\n\tscore = 14.030066\n\tdegrees of freedom = 14\n\tp-value = 0.447474\n\nChi square goodness of fit\n\tscore = 7.564284\n\tdegrees of freedom = 9\n\tp-value = 0.578580\n\n** Passed chi square tests\n\nLiteral Longest Repeated Substring results\n\tP_col: 0.502118\n\tLength of LRS: 17\n\tPr(X >= 1): 0.626997\n** Passed length of longest repeated substring test\n\nBeginning initial tests...\n\nInitial test results\n              excursion: 9.43787\n     numDirectionalRuns: 34\n     lenDirectionalRuns: 7\n  numIncreasesDecreases: 39\n          numRunsMedian: 260\n          lenRunsMedian: 9\n           avgCollision: 17.5\n           maxCollision: 22\n         periodicity(1): 17\n         periodicity(2): 12\n         periodicity(8): 11\n        periodicity(16): 10\n        periodicity(32): 6\n          covariance(1): 1167\n          covariance(2): 1107\n          covariance(8): 1001\n         covariance(16): 879\n         covariance(32): 583\n            compression: 128\n\nBeginning permutation tests... these may take some time\n  0.01% of Permutation test rounds,   0.00% of Permutation tests (Core 0/9, passed_count 0)\n  0.02% of Permutation test rounds,   0.00% of Permutation tests (Core 7/9, passed_count 0)\n  0.03% of Permutation test rounds,   0.00% of Permutation tests (Core 4/9, passed_count 0)\n  0.04% of Permutation test rounds,   0.00% of Permutation tests (Core 6/9, passed_count 0)\n  0.05% of Permutation test rounds,   0.00% of Permutation tests (Core 0/9, passed_count 0)\n  0.06% of Permutation test rounds,   0.00% of Permutation tests (Core 7/9, passed_count 0)\n  0.07% of Permutation test rounds,   0.00% of Permutation tests (Core 4/9, passed_count 0)\n  0.08% of Permutation test rounds,   0.00% of Permutation tests (Core 3/9, passed_count 0)\n  0.10% of Permutation test rounds,  10.53% of Permutation tests (Core 5/9, passed_count 2)\n  0.09% of Permutation test rounds,   5.26% of Permutation tests (Core 1/9, passed_count 1)\n  0.11% of Permutation test rounds,  21.05% of Permutation tests (Core 6/9, passed_count 4)\n  0.12% of Permutation test rounds,  26.32% of Permutation tests (Core 0/9, passed_count 5)\n  0.14% of Permutation test rounds,  52.63% of Permutation tests (Core 7/9, passed_count 10)\n  0.15% of Permutation test rounds,  52.63% of Permutation tests (Core 4/9, passed_count 10)\n  0.16% of Permutation test rounds,  57.89% of Permutation tests (Core 1/9, passed_count 11)\n  0.18% of Permutation test rounds,  68.42% of Permutation tests (Core 1/9, passed_count 13)\n  0.17% of Permutation test rounds,  68.42% of Permutation tests (Core 0/9, passed_count 13)\n  0.19% of Permutation test rounds,  68.42% of Permutation tests (Core 1/9, passed_count 13)\n  0.20% of Permutation test rounds,  68.42% of Permutation tests (Core 0/9, passed_count 13)\n  0.21% of Permutation test rounds,  68.42% of Permutation tests (Core 1/9, passed_count 13)\n  0.22% of Permutation test rounds,  68.42% of Permutation tests (Core 0/9, passed_count 13)\n  0.23% of Permutation test rounds,  73.68% of Permutation tests (Core 1/9, passed_count 14)\n  0.24% of Permutation test rounds,  73.68% of Permutation tests (Core 0/9, passed_count 14)\n  0.26% of Permutation test rounds,  78.95% of Permutation tests (Core 0/9, passed_count 15)\n  0.25% of Permutation test rounds,  73.68% of Permutation tests (Core 1/9, passed_count 14)\n  0.27% of Permutation test rounds,  78.95% of Permutation tests (Core 0/9, passed_count 15)\n  0.28% of Permutation test rounds,  78.95% of Permutation tests (Core 1/9, passed_count 15)\n  0.29% of Permutation test rounds,  78.95% of Permutation tests (Core 0/9, passed_count 15)\n  0.30% of Permutation test rounds,  78.95% of Permutation tests (Core 1/9, passed_count 15)\n  0.31% of Permutation test rounds,  78.95% of Permutation tests (Core 0/9, passed_count 15)\n  0.32% of Permutation test rounds,  78.95% of Permutation tests (Core 1/9, passed_count 15)\n  0.33% of Permutation test rounds,  78.95% of Permutation tests (Core 0/9, passed_count 15)\n  0.34% of Permutation test rounds,  78.95% of Permutation tests (Core 1/9, passed_count 15)\n  0.36% of Permutation test rounds,  78.95% of Permutation tests (Core 3/9, passed_count 15)\n  0.35% of Permutation test rounds,  78.95% of Permutation tests (Core 8/9, passed_count 15)\n  0.37% of Permutation test rounds,  78.95% of Permutation tests (Core 1/9, passed_count 15)\n  0.38% of Permutation test rounds,  78.95% of Permutation tests (Core 3/9, passed_count 15)\n  0.41% of Permutation test rounds,  84.21% of Permutation tests (Core 3/9, passed_count 16)\n  0.39% of Permutation test rounds,  84.21% of Permutation tests (Core 8/9, passed_count 16)\n  0.40% of Permutation test rounds,  84.21% of Permutation tests (Core 1/9, passed_count 16)\n  0.42% of Permutation test rounds,  84.21% of Permutation tests (Core 3/9, passed_count 16)\n  0.43% of Permutation test rounds,  84.21% of Permutation tests (Core 3/9, passed_count 16)\n  0.44% of Permutation test rounds,  84.21% of Permutation tests (Core 8/9, passed_count 16)\n  0.45% of Permutation test rounds,  84.21% of Permutation tests (Core 3/9, passed_count 16)\n  0.46% of Permutation test rounds,  84.21% of Permutation tests (Core 8/9, passed_count 16)\n  0.47% of Permutation test rounds,  84.21% of Permutation tests (Core 3/9, passed_count 16)\n  0.48% of Permutation test rounds,  84.21% of Permutation tests (Core 8/9, passed_count 16)\n  0.49% of Permutation test rounds,  84.21% of Permutation tests (Core 0/9, passed_count 16)\n  0.13% of Permutation test rounds,  31.58% of Permutation tests (Core 9/9, passed_count 6)\n  0.50% of Permutation test rounds,  84.21% of Permutation tests (Core 7/9, passed_count 16)\n  0.51% of Permutation test rounds,  84.21% of Permutation tests (Core 2/9, passed_count 16)\n  0.52% of Permutation test rounds,  84.21% of Permutation tests (Core 4/9, passed_count 16)\n  0.53% of Permutation test rounds,  84.21% of Permutation tests (Core 6/9, passed_count 16)\n  0.54% of Permutation test rounds,  84.21% of Permutation tests (Core 1/9, passed_count 16)\n  0.55% of Permutation test rounds,  84.21% of Permutation tests (Core 3/9, passed_count 16)\n  0.56% of Permutation test rounds,  84.21% of Permutation tests (Core 2/9, passed_count 16)\n  0.57% of Permutation test rounds,  84.21% of Permutation tests (Core 9/9, passed_count 16)\n  0.59% of Permutation test rounds,  84.21% of Permutation tests (Core 7/9, passed_count 16)\n  0.58% of Permutation test rounds,  84.21% of Permutation tests (Core 8/9, passed_count 16)\n  0.60% of Permutation test rounds,  84.21% of Permutation tests (Core 6/9, passed_count 16)\n  0.61% of Permutation test rounds,  84.21% of Permutation tests (Core 3/9, passed_count 16)\n  0.62% of Permutation test rounds,  84.21% of Permutation tests (Core 7/9, passed_count 16)\n  0.63% of Permutation test rounds,  84.21% of Permutation tests (Core 8/9, passed_count 16)\n  0.64% of Permutation test rounds,  84.21% of Permutation tests (Core 1/9, passed_count 16)\n  0.65% of Permutation test rounds,  84.21% of Permutation tests (Core 7/9, passed_count 16)\n  0.66% of Permutation test rounds,  84.21% of Permutation tests (Core 8/9, passed_count 16)\n  0.67% of Permutation test rounds,  84.21% of Permutation tests (Core 1/9, passed_count 16)\n  0.68% of Permutation test rounds,  84.21% of Permutation tests (Core 6/9, passed_count 16)\n  0.69% of Permutation test rounds,  84.21% of Permutation tests (Core 6/9, passed_count 16)\n  0.70% of Permutation test rounds,  84.21% of Permutation tests (Core 8/9, passed_count 16)\n  0.71% of Permutation test rounds,  84.21% of Permutation tests (Core 9/9, passed_count 16)\n  0.72% of Permutation test rounds,  84.21% of Permutation tests (Core 0/9, passed_count 16)\n  0.73% of Permutation test rounds,  84.21% of Permutation tests (Core 8/9, passed_count 16)\n  0.74% of Permutation test rounds,  84.21% of Permutation tests (Core 0/9, passed_count 16)\n  0.75% of Permutation test rounds,  89.47% of Permutation tests (Core 8/9, passed_count 17)\n  0.76% of Permutation test rounds,  89.47% of Permutation tests (Core 4/9, passed_count 17)\n  0.77% of Permutation test rounds,  89.47% of Permutation tests (Core 0/9, passed_count 17)\n  0.78% of Permutation test rounds,  89.47% of Permutation tests (Core 8/9, passed_count 17)\n  0.79% of Permutation test rounds,  89.47% of Permutation tests (Core 4/9, passed_count 17)\n  0.80% of Permutation test rounds,  89.47% of Permutation tests (Core 0/9, passed_count 17)\n  0.81% of Permutation test rounds,  89.47% of Permutation tests (Core 8/9, passed_count 17)\n  0.82% of Permutation test rounds,  89.47% of Permutation tests (Core 4/9, passed_count 17)\n  0.83% of Permutation test rounds,  89.47% of Permutation tests (Core 0/9, passed_count 17)\n  0.84% of Permutation test rounds,  89.47% of Permutation tests (Core 5/9, passed_count 17)\n  0.85% of Permutation test rounds,  89.47% of Permutation tests (Core 7/9, passed_count 17)\n  0.86% of Permutation test rounds,  89.47% of Permutation tests (Core 1/9, passed_count 17)\n  0.87% of Permutation test rounds,  89.47% of Permutation tests (Core 2/9, passed_count 17)\n  0.88% of Permutation test rounds,  89.47% of Permutation tests (Core 7/9, passed_count 17)\n  0.89% of Permutation test rounds,  89.47% of Permutation tests (Core 8/9, passed_count 17)\n  0.90% of Permutation test rounds,  89.47% of Permutation tests (Core 0/9, passed_count 17)\n  0.91% of Permutation test rounds,  89.47% of Permutation tests (Core 4/9, passed_count 17)\n  0.92% of Permutation test rounds,  89.47% of Permutation tests (Core 7/9, passed_count 17)\n  0.93% of Permutation test rounds,  89.47% of Permutation tests (Core 0/9, passed_count 17)\n  0.94% of Permutation test rounds,  89.47% of Permutation tests (Core 4/9, passed_count 17)\n  0.95% of Permutation test rounds,  89.47% of Permutation tests (Core 2/9, passed_count 17)\n  0.96% of Permutation test rounds,  89.47% of Permutation tests (Core 8/9, passed_count 17)\n  0.97% of Permutation test rounds,  89.47% of Permutation tests (Core 4/9, passed_count 17)\n  0.98% of Permutation test rounds,  89.47% of Permutation tests (Core 7/9, passed_count 17)\n  0.99% of Permutation test rounds,  89.47% of Permutation tests (Core 1/9, passed_count 17)\n  1.00% of Permutation test rounds,  89.47% of Permutation tests (Core 8/9, passed_count 17)\n  1.01% of Permutation test rounds,  89.47% of Permutation tests (Core 4/9, passed_count 17)\n  1.02% of Permutation test rounds,  89.47% of Permutation tests (Core 9/9, passed_count 17)\n  1.03% of Permutation test rounds,  89.47% of Permutation tests (Core 4/9, passed_count 17)\n  1.04% of Permutation test rounds,  89.47% of Permutation tests (Core 7/9, passed_count 17)\n  1.05% of Permutation test rounds,  89.47% of Permutation tests (Core 2/9, passed_count 17)\n  1.06% of Permutation test rounds,  89.47% of Permutation tests (Core 6/9, passed_count 17)\n  1.07% of Permutation test rounds,  89.47% of Permutation tests (Core 7/9, passed_count 17)\n  1.08% of Permutation test rounds,  89.47% of Permutation tests (Core 8/9, passed_count 17)\n  1.09% of Permutation test rounds,  89.47% of Permutation tests (Core 6/9, passed_count 17)\n  1.10% of Permutation test rounds,  89.47% of Permutation tests (Core 9/9, passed_count 17)\n  1.11% of Permutation test rounds,  89.47% of Permutation tests (Core 7/9, passed_count 17)\n  1.12% of Permutation test rounds,  89.47% of Permutation tests (Core 9/9, passed_count 17)\n  1.14% of Permutation test rounds,  89.47% of Permutation tests (Core 0/9, passed_count 17)\n  1.13% of Permutation test rounds,  89.47% of Permutation tests (Core 3/9, passed_count 17)\n  1.15% of Permutation test rounds,  94.74% of Permutation tests (Core 2/9, passed_count 18)\n  1.16% of Permutation test rounds,  94.74% of Permutation tests (Core 9/9, passed_count 18)\n  1.17% of Permutation test rounds,  94.74% of Permutation tests (Core 5/9, passed_count 18)\n  1.18% of Permutation test rounds,  94.74% of Permutation tests (Core 3/9, passed_count 18)\n  1.19% of Permutation test rounds,  94.74% of Permutation tests (Core 1/9, passed_count 18)\n  1.20% of Permutation test rounds,  94.74% of Permutation tests (Core 4/9, passed_count 18)\n  1.21% of Permutation test rounds,  94.74% of Permutation tests (Core 9/9, passed_count 18)\n  1.22% of Permutation test rounds,  94.74% of Permutation tests (Core 9/9, passed_count 18)\n  1.23% of Permutation test rounds,  94.74% of Permutation tests (Core 8/9, passed_count 18)\n  1.24% of Permutation test rounds,  94.74% of Permutation tests (Core 1/9, passed_count 18)\n  1.25% of Permutation test rounds, 100.00% of Permutation tests (Core 7/9, passed_count 19)\n  8.47% of Permutation test rounds, 100.00% of Permutation tests (Core 8/9, passed_count 19)\n 20.80% of Permutation test rounds, 100.00% of Permutation tests (Core 2/9, passed_count 19)\n 20.81% of Permutation test rounds, 100.00% of Permutation tests (Core 3/9, passed_count 19)\n 40.62% of Permutation test rounds, 100.00% of Permutation tests (Core 6/9, passed_count 19)\n 40.63% of Permutation test rounds, 100.00% of Permutation tests (Core 4/9, passed_count 19)\n 50.71% of Permutation test rounds, 100.00% of Permutation tests (Core 9/9, passed_count 19)\n 70.30% of Permutation test rounds, 100.00% of Permutation tests (Core 1/9, passed_count 19)\n 75.44% of Permutation test rounds, 100.00% of Permutation tests (Core 5/9, passed_count 19)\n 82.52% of Permutation test rounds, 100.00% of Permutation tests (Core 0/9, passed_count 19)\n\n\n                statistic  C[i][0]  C[i][1]  C[i][2]\n----------------------------------------------------\n                excursion       6       0       7\n       numDirectionalRuns     109       2       4\n       lenDirectionalRuns       4       2      69\n    numIncreasesDecreases       4       2      10\n            numRunsMedian       6       0      11\n            lenRunsMedian       3       3       3\n             avgCollision       5       1       5\n             maxCollision       6       1       5\n           periodicity(1)       4       2      33\n           periodicity(2)       8       1       5\n           periodicity(8)       3       3       4\n          periodicity(16)       5       1       5\n          periodicity(32)       8       3       3\n            covariance(1)       6       0     119\n            covariance(2)       8       1       5\n            covariance(8)       5       1       8\n           covariance(16)       6       0      20\n           covariance(32)       5       1      17\n              compression       2       4      11\n(* denotes failed test)\n\n** Passed IID permutation tests"
+    },
+    "health_tests_raw": {
+      "rct": {
+        "max_run_observed": 11,
+        "cutoff_C": 26,
+        "h_used": 0.8162,
+        "pass": true
+      },
+      "apt": {
+        "window_size": 1024,
+        "max_symbol_count": 554,
+        "p_max_bound": 0.5679,
+        "windows": [
+          {
+            "window_start": 0,
+            "target_symbol": 0,
+            "count": 554,
+            "W": 1024
+          },
+          {
+            "window_start": 1024,
+            "target_symbol": 1,
+            "count": 473,
+            "W": 1024
+          }
+        ]
+      }
+    },
+    "sp800_22_raw": {
+      "n_bits": 2048,
+      "passed": 4,
+      "total": 10,
+      "tests": [
+        {
+          "test": "Monobit Frequency",
+          "p_value": 0.000344,
+          "pass_0_01": false,
+          "ones_frac": 0.46045
+        },
+        {
+          "test": "Block Frequency (M=64)",
+          "blocks": 32,
+          "p_value": 0.000798,
+          "pass_0_01": false
+        },
+        {
+          "test": "Runs",
+          "v_obs": 993,
+          "p_value": 0.274086,
+          "pass_0_01": true
+        },
+        {
+          "test": "Longest Run of Ones (M=8)",
+          "bins": [
+            70,
+            95,
+            54,
+            37
+          ],
+          "p_value": 0.070187,
+          "pass_0_01": true
+        },
+        {
+          "test": "DFT (Spectral)",
+          "N1": 970,
+          "N0": 972.8,
+          "p_value": 0.570188,
+          "pass_0_01": true
+        },
+        {
+          "test": "Cumulative Sums (Fwd)",
+          "z": 163,
+          "p_value": 0.000632,
+          "pass_0_01": false
+        },
+        {
+          "test": "Cumulative Sums (Rev)",
+          "z": 167,
+          "p_value": 0.000448,
+          "pass_0_01": false
+        },
+        {
+          "test": "Serial (m=2, p1)",
+          "p_value": 0.000607,
+          "pass_0_01": false
+        },
+        {
+          "test": "Serial (m=2, p2)",
+          "p_value": 0.157299,
+          "pass_0_01": true
+        },
+        {
+          "test": "Approximate Entropy (m=2)",
+          "apen": 0.689514,
+          "p_value": 0.004954,
+          "pass_0_01": false
+        }
+      ]
+    },
+    "sp800_22_vn": {
+      "n_bits": 507,
+      "passed": 10,
+      "total": 10,
+      "tests": [
+        {
+          "test": "Monobit Frequency",
+          "p_value": 0.142762,
+          "pass_0_01": true,
+          "ones_frac": 0.53254
+        },
+        {
+          "test": "Block Frequency (M=32)",
+          "blocks": 15,
+          "p_value": 0.17678,
+          "pass_0_01": true
+        },
+        {
+          "test": "Runs",
+          "v_obs": 260,
+          "p_value": 0.499291,
+          "pass_0_01": true
+        },
+        {
+          "test": "Longest Run of Ones (M=8)",
+          "bins": [
+            17,
+            16,
+            14,
+            16
+          ],
+          "p_value": 0.204273,
+          "pass_0_01": true
+        },
+        {
+          "test": "DFT (Spectral)",
+          "N1": 244,
+          "N0": 240.8,
+          "p_value": 0.195677,
+          "pass_0_01": true
+        },
+        {
+          "test": "Cumulative Sums (Fwd)",
+          "z": 42,
+          "p_value": 0.124283,
+          "pass_0_01": true
+        },
+        {
+          "test": "Cumulative Sums (Rev)",
+          "z": 35,
+          "p_value": 0.24017,
+          "pass_0_01": true
+        },
+        {
+          "test": "Serial (m=2, p1)",
+          "p_value": 0.289202,
+          "pass_0_01": true
+        },
+        {
+          "test": "Serial (m=2, p2)",
+          "p_value": 0.563703,
+          "pass_0_01": true
+        },
+        {
+          "test": "Approximate Entropy (m=2)",
+          "apen": 0.68291,
+          "p_value": 0.034485,
+          "pass_0_01": true
+        }
+      ]
+    },
+    "note": "Vendor self-assessment on 2,048 live optical bits; official NIST ESV filing requires >= 1,000,000 samples through an accredited NVLAP lab."
+  }
+}

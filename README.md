@@ -1,0 +1,116 @@
+# Planck 2 Hardware Validation Suite
+
+This repository contains the live cloud validation scripts for the Ojanvu Planck 2 system (`https://api.ojanvu.com`). Each benchmark submits OpenQASM circuits, QUBO/Ising matrices, or optical VQE Hamiltonians over HTTPS to a physical Planck 2 device and writes raw JSON outputs (including job IDs and shot counts) for independent review.
+
+Read [SCOPE.md](SCOPE.md) before evaluating results so the hardware model and measurement boundaries are clear.
+
+## Layout
+
+```text
+Validation_Scripts/
+├── run_validation.py        Sequential test runner (Stages 1 to 9)
+├── setup_benchmarks.sh      Clones third-party suites and compiles NIST tools
+├── requirements.txt         Python package dependencies
+├── SCOPE.md                 Architecture boundaries and measurement notes
+├── lib/
+│   └── config.py            Environment, path, TLS, and API key helpers
+├── benchmarks/
+│   ├── stage1_bridge_and_solver.py
+│   ├── stage2_optics_spam_rng.py
+│   ├── stage3_qec_gkp_scaling.py
+│   ├── stage4_qcvv_pygsti_rb_mirror.py
+│   ├── stage5_gate_suites.py
+│   ├── stage6_qscore.py
+│   ├── stage7_qubo_ising_tts.py
+│   ├── stage8_optical_vqe.py
+│   └── stage9_stability_energy.py
+├── reference_results/       Reference JSON outputs from a full live run
+└── results/                 Output directory created during local runs
+```
+
+## Validation Stages
+
+| Stage | Script | Coverage |
+| :---: | :--- | :--- |
+| 1 | `stage1_bridge_and_solver.py` | API/Studio health check, 2-qubit Bell circuit, N=32 Ising/QUBO, N=336 Max-Cut |
+| 2 | `stage2_optics_spam_rng.py` | SPAM readout confusion matrix, 13-point Born sweep, NIST SP 800-90B and SP 800-22 RNG tests |
+| 3 | `stage3_qec_gkp_scaling.py` | 3:1 chromatic fault rejection, GKP Voronoi perturbation sweep, d=1/3/5 repetition scaling |
+| 4 | `stage4_qcvv_pygsti_rb_mirror.py` | Sandia `pyGSTi` (CPTP), 1Q Clifford RB, mid-circuit MBQC teleportation, 2Q-32Q mirror circuits, CHSH, QV |
+| 5 | `stage5_gate_suites.py` | OpenQASM circuits from PNNL QASMBench, QED-C, and MQT Bench |
+| 6 | `stage6_qscore.py` | TNO-Quantum Q-Score Max-Cut (N=16..336) and Max-Clique (N=16..64) sweeps |
+| 7 | `stage7_qubo_ising_tts.py` | QOBLIB MIS, QPLIB QUBO, dense Gaussian Ising spin-glass (N=16..336), TTS99 trials |
+| 8 | `stage8_optical_vqe.py` | Optical VQE curves (H2, HeH+, LiH, active-space) and analytical TI control |
+| 9 | `stage9_stability_energy.py` | 30-job longitudinal loop (Born-90, Bell-2Q, MaxCut-336), drift slope, P3329 energy bound |
+
+## Setup
+
+Python 3.10 or newer, git, and a C++ compiler (for the NIST SP 800-90B tools) are required.
+
+```bash
+git clone https://github.com/ojanvuquantumlabs/Validation_Scripts.git
+cd Validation_Scripts
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+./setup_benchmarks.sh
+```
+
+`setup_benchmarks.sh` downloads these external repositories into `external_benchmarks/` and compiles `ea_non_iid` and `ea_iid`:
+
+- `usnistgov/SP800-90B_EntropyAssessment` (Stage 2)
+- `pnnl/QASMBench` (Stage 5)
+- `SRI-International/QC-App-Oriented-Benchmarks` (Stage 5)
+- `munich-quantum-toolkit/bench` (Stage 5)
+- `TNO-Quantum/qscore` (Stage 6)
+- `ZIB-AOPT/QOBLIB` (`07-independentset` sparse checkout, Stage 7)
+- `ml-uhh/qubo-benchmark` (Stage 7)
+
+## Running Tests
+
+Export your validator API key first:
+
+```bash
+export OJANVU_API_KEY="your_api_key_here"
+```
+
+Preview resolved paths and commands without submitting jobs:
+
+```bash
+python3 run_validation.py --stages all --dry-run
+```
+
+Run a quick 3-stage check (bridge, optics/RNG, and VQE):
+
+```bash
+python3 run_validation.py --stages 1,2,8 --stop-on-fail
+```
+
+Run all 9 stages sequentially:
+
+```bash
+python3 run_validation.py --stages all --stop-on-fail
+```
+
+Stages must run sequentially because `OJANVU_DEVICE_ID` (`qpu_254f9eac3455` by default) points to a single physical bench. Do not launch parallel terminals against the same device.
+
+You can also run any stage directly:
+
+```bash
+python3 benchmarks/stage4_qcvv_pygsti_rb_mirror.py
+```
+
+### Environment Variables
+
+| Variable | Default | Purpose |
+| :--- | :--- | :--- |
+| `OJANVU_API_KEY` | required | Validator API key (can also live in `./.env` or `OJANVU_ENV_FILE`) |
+| `OJANVU_API_BASE` | `https://api.ojanvu.com` | Cloud API base URL |
+| `OJANVU_DEVICE_ID` | `qpu_254f9eac3455` | Target QPU device ID |
+| `OJANVU_RESULTS_DIR` | `./results` | Directory for generated JSON and RNG binary files |
+| `OJANVU_EXTERNAL_DIR` | `./external_benchmarks` | Location of cloned third-party benchmark suites |
+
+## Reference Outputs
+
+`reference_results/` holds the JSON outputs recorded from a complete 9-stage hardware run (`stage1_bridge_and_solver.json` through `stage9_stability_energy.json`). Each file includes per-circuit `job_id`s, counts, energies, and timing data for direct comparison against new runs in `results/`.
