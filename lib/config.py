@@ -102,3 +102,41 @@ def get_ssl_context() -> ssl.SSLContext:
         if os.path.isfile(cafile):
             return ssl.create_default_context(cafile=cafile)
     return ssl.create_default_context()
+
+
+def http_json_request(
+    method: str,
+    url: str,
+    api_key: str,
+    ssl_ctx: ssl.SSLContext,
+    payload: Optional[Dict[str, Any]] = None,
+    timeout: float = 60.0,
+    retries: int = 3,
+) -> Any:
+    """Execute a JSON HTTP request, retrying transient 429/502/503/504 and socket errors."""
+    import json
+    import time
+    import urllib.error
+    import urllib.request
+
+    data = None if payload is None else json.dumps(payload).encode("utf-8")
+    headers: Dict[str, str] = {"X-API-Key": api_key}
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+
+    last_exc: Exception = RuntimeError("unreachable")
+    for attempt in range(retries):
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout, context=ssl_ctx) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", errors="ignore")
+            last_exc = RuntimeError(f"HTTP {e.code} on {url}: {body}")
+            if e.code not in (429, 502, 503, 504):
+                raise last_exc from e
+        except (TimeoutError, urllib.error.URLError, OSError) as exc:
+            last_exc = exc
+        if attempt < retries - 1:
+            time.sleep(2.0 * (attempt + 1))
+    raise last_exc

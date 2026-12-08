@@ -24,7 +24,7 @@ REPO_DIR = Path(__file__).resolve().parent.parent
 if str(REPO_DIR) not in sys.path:
     sys.path.insert(0, str(REPO_DIR))
 
-from lib.config import get_api_base, get_device_id, get_external_dir, get_results_dir, load_api_key, get_ssl_context, attach_device_id, select_online_device
+from lib.config import get_api_base, get_device_id, get_external_dir, get_results_dir, load_api_key, get_ssl_context, attach_device_id, select_online_device, http_json_request
 SSL_CTX = get_ssl_context()
 
 API_BASE = get_api_base()
@@ -39,40 +39,11 @@ API_KEY = load_api_key()
 
 
 def http_get_json(path: str, timeout: float = 30.0) -> Any:
-    last_exc: Exception = RuntimeError("unreachable")
-    for attempt in range(3):
-        try:
-            req = urllib.request.Request(f"{API_BASE}{path}", headers={"X-API-Key": API_KEY})
-            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
-                return json.loads(r.read().decode("utf-8"))
-        except (TimeoutError, urllib.error.URLError, OSError) as exc:
-            last_exc = exc
-            if attempt < 2:
-                time.sleep(2.0 * (attempt + 1))
-    raise last_exc
+    return http_json_request("GET", f"{API_BASE}{path}", API_KEY, SSL_CTX, timeout=timeout)
 
 
 def http_post_json(path: str, payload: Dict[str, Any], timeout: float = 60.0) -> Any:
-    last_exc: Exception = RuntimeError("unreachable")
-    data = json.dumps(payload).encode("utf-8")
-    for attempt in range(3):
-        req = urllib.request.Request(
-            f"{API_BASE}{path}",
-            data=data,
-            headers={"X-API-Key": API_KEY, "Content-Type": "application/json"},
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
-                return json.loads(r.read().decode("utf-8"))
-        except urllib.error.HTTPError as e:
-            body = e.read().decode("utf-8", errors="ignore")
-            raise RuntimeError(f"HTTP {e.code} on {path}: {body}") from e
-        except (TimeoutError, urllib.error.URLError, OSError) as exc:
-            last_exc = exc
-            if attempt < 2:
-                time.sleep(2.0 * (attempt + 1))
-    raise last_exc
+    return http_json_request("POST", f"{API_BASE}{path}", API_KEY, SSL_CTX, payload=payload, timeout=timeout)
 
 
 def verify_device_online() -> Dict[str, Any]:
