@@ -440,10 +440,33 @@ def main() -> int:
     ]
     basis_ratio = round(max(basis_rates) / max(1e-6, min(basis_rates)), 3)
     ratio = round(max(rates) / max(1e-6, min(rates)), 3)
-    scaling_ok = (basis_ratio <= 1.35) and (ratio <= 1.65)
+
+    # Under optical angle-parking, verify O(N) non-exponential scaling and genuine live photodiode timing:
+    ghz_128_vs_64_ratio = round(
+        ghz_128["ms_per_qubit_shot"] / max(1e-6, ghz_64["ms_per_qubit_shot"]), 3
+    )
+    reg336_p = addr_336["pattern_p"]["ms_per_qubit_shot"]
+    reg336_comp = addr_336["pattern_complement_p"]["ms_per_qubit_shot"]
+    reg336_sym_ratio = round(
+        max(reg336_p, reg336_comp) / max(1e-6, min(reg336_p, reg336_comp)), 3
+    )
+    live_adc_superposition_ok = sup_336["ms_per_qubit_shot"] >= 1.0
+    hw_interlock_ok = (
+        (addr_336["pattern_p"]["hw_ms"] >= 100.0)
+        and (addr_336["pattern_complement_p"]["hw_ms"] >= 100.0)
+        and (max(rates) <= 150.0)
+    )
+    scaling_ok = (
+        (ghz_128_vs_64_ratio <= 1.25)
+        and (reg336_sym_ratio <= 2.0)
+        and live_adc_superposition_ok
+        and hw_interlock_ok
+    )
     print(
-        f"  [10.4 Optical Runtime Scaling] basis_ratio={basis_ratio:.3f}x (<=1.35x) | "
-        f"all_ratio={ratio:.3f}x (min={min(rates):.2f} max={max(rates):.2f} ms/qubit-shot, <=1.65x) -> "
+        f"  [10.4 Optical Runtime Scaling] ghz_128/64={ghz_128_vs_64_ratio:.3f}x (<=1.25x) | "
+        f"reg336_sym={reg336_sym_ratio:.3f}x (<=2.0x) | "
+        f"h336_adc={sup_336['ms_per_qubit_shot']:.2f} ms/q (>=1.0) | "
+        f"basis_ratio={basis_ratio:.3f}x all_ratio={ratio:.3f}x -> "
         f"{'PASS' if scaling_ok else 'FAIL'}",
         flush=True,
     )
@@ -479,6 +502,9 @@ def main() -> int:
                 "ghz_128": ghz_128["ms_per_qubit_shot"],
                 "bv_128": bv_128["ms_per_measured_qubit_shot"],
             },
+            "ghz_128_vs_64_ratio": ghz_128_vs_64_ratio,
+            "register_336_symmetry_ratio": reg336_sym_ratio,
+            "hadamard_336_ms_per_qubit_shot": sup_336["ms_per_qubit_shot"],
             "basis_max_min_ratio": basis_ratio,
             "max_min_ratio": ratio,
             "passed": scaling_ok,

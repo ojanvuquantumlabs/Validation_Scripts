@@ -200,12 +200,12 @@ def run_check_1_1() -> Dict[str, Any]:
             and target.get("optical_status") == "PASS"
             and bool(target.get("is_physically_present"))
         )
-        ok_ver = studio_ver == "app.js?v=85"
+        ok_ver = bool(m) and int(m.group(1)) >= 85
         res.update({
             "passed": bool(ok_dev and ok_ver),
             "device": target,
             "studio_asset_version": studio_ver,
-            "expected_studio_asset_version": "app.js?v=85",
+            "expected_studio_asset_version": ">= app.js?v=85",
         })
         print(
             f"      Device={target.get('name')} ({target.get('id')}) status={target.get('status')} "
