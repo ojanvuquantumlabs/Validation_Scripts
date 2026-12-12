@@ -22,7 +22,8 @@ See [SCOPE.md](SCOPE.md) for architecture and metrology boundaries (including si
 ```text
 Validation_Scripts/
 ├── run_validation.py        Sequential test runner (Stages 1 to 10)
-├── setup_benchmarks.sh      Clones third-party suites and compiles NIST tools
+├── setup_benchmarks.sh      Clones third-party suites and compiles NIST tools (macOS/Linux/WSL)
+├── setup_benchmarks.ps1     Clones third-party suites for native Windows (Stages 1, 3-10)
 ├── requirements.txt         Python package dependencies
 ├── SCOPE.md                 Architecture boundaries and measurement notes
 ├── lib/
@@ -84,6 +85,28 @@ pip install -r requirements.txt
 - `TNO-Quantum/qscore` (Stage 6)
 - `ZIB-AOPT/QOBLIB` (`07-independentset` sparse checkout, Stage 7)
 - `ml-uhh/qubo-benchmark` (Stage 7)
+
+### Windows Setup (PowerShell)
+
+Only **Stage 2** requires compiling NIST's C++ binary (`ea_non_iid`). All other stages (**1, 3, 4, 5, 6, 7, 8, 9, 10**) run natively on Windows:
+
+```powershell
+git clone https://github.com/ojanvuquantumlabs/Validation_Scripts.git
+cd Validation_Scripts
+
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# Clone external benchmark datasets for Stages 5, 6, and 7 (no C++ compiler needed)
+.\setup_benchmarks.ps1
+
+# Run all 9 native Windows stages (skipping Stage 2)
+python run_validation.py --stages 1,3-10
+```
+
+- **Standalone stages (zero external repos needed):** `python run_validation.py --stages 1,3,4,8,9,10`
+- **To run Stage 2 on Windows:** use **WSL (Ubuntu)** and run `sudo apt install -y build-essential libbz2-dev libdivsufsort-dev libjsoncpp-dev libssl-dev && bash setup_benchmarks.sh && python3 run_validation.py --stages 2`.
 
 ## Running Tests
 
