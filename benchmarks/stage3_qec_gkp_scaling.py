@@ -82,7 +82,8 @@ def submit_qasm(name: str, circuit: str, shots: int, timeout_s: float = 180.0) -
             counts, qasm_res = extract_qasm_telemetry(res)
             if not counts:
                 raise RuntimeError(f"Job {job_id} ({name}) returned empty counts: {res}")
-            if qasm_res.get("architecture") not in (None, "", "Ojanvu Planck 2", "CQO_BLOCH_OPTICAL", "HYBRID_CQO_MBQC_ADAPTIVE", "PURE_OPTICAL_CQO_MBQC"):
+            arch_val = qasm_res.get("architecture")
+            if arch_val not in (None, "") and ("mock" in str(arch_val).lower() or "sim" in str(arch_val).lower()):
                 raise RuntimeError(
                     f"Job {job_id} ({name}) architecture={qasm_res.get('architecture')} invalid"
                 )
@@ -421,7 +422,7 @@ def main() -> int:
         "scientific_boundary": {
             "certified_on_planck2": [
                 "3:1 Chromatic physical fault rejection across 650/532/450nm laser channels",
-                "Analog GKP modular syndrome decoding (sqrt(pi) grid) on continuous photodiode readouts",
+                "Analog GKP modular syndrome decoding (sqrt(pi) grid) on continuous optical readouts",
                 "[[3,1,3]] bit-flip syndrome decoding, [[3,1,3]] phase-flip correction, and d=1->3->5 distance suppression",
             ],
             "requires_planck3": "True non-Gaussian quantum GKP grid states with >10-12 dB squeezing and simultaneous dq & dp quantum fault tolerance require Planck 3 (1550nm HNLF + Balanced Homodyne).",

@@ -70,7 +70,7 @@ def submit_qubo_cloud(name: str, Q: List[List[float]], shots: int, timeout_s: fl
             if len(bits) != n:
                 raise RuntimeError(f"Job {job_id}: expected {n} bits, got {len(bits)}")
             solver = str(rdata.get("solver") or "")
-            if solver not in ("Ojanvu Planck 2", "OJANVU_PLANCK_2", "ON_BOARD_TEENSY_DMAMEM_336", "ON_BOARD_OPTICAL_336") and "planck" not in solver.lower():
+            if "planck" not in solver.lower() and "ojanvu" not in solver.lower():
                 raise RuntimeError(f"Job {job_id}: unexpected solver={solver}")
             reported_e = float(rdata["energy"])
             hw_ms = rdata.get("time_ms")

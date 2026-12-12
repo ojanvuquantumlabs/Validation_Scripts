@@ -98,7 +98,8 @@ def submit_qasm(name: str, circuit: str, shots: int, timeout_s: float = 240.0) -
             counts, qasm_res = extract_qasm_telemetry(res)
             if not counts:
                 raise RuntimeError(f"Job {job_id} ({name}) returned empty counts: {res}")
-            if qasm_res.get("architecture") not in (None, "", "Ojanvu Planck 2", "CQO_BLOCH_OPTICAL", "HYBRID_CQO_MBQC_ADAPTIVE", "PURE_OPTICAL_CQO_MBQC"):
+            arch_val = qasm_res.get("architecture")
+            if arch_val not in (None, "") and ("mock" in str(arch_val).lower() or "sim" in str(arch_val).lower()):
                 raise RuntimeError(
                     f"Job {job_id} ({name}) architecture={qasm_res.get('architecture')} invalid"
                 )

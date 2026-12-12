@@ -413,7 +413,7 @@ def main() -> int:
     basis_ratio = round(max(basis_rates) / max(1e-6, min(basis_rates)), 3)
     ratio = round(max(rates) / max(1e-6, min(rates)), 3)
 
-    # Under optical angle-parking, verify O(N) non-exponential scaling and genuine live photodiode timing:
+    # Verify O(N) non-exponential scaling and genuine live hardware timing:
     ghz_128_vs_64_ratio = round(
         ghz_128["ms_per_qubit_shot"] / max(1e-6, ghz_64["ms_per_qubit_shot"]), 3
     )
