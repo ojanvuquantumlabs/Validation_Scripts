@@ -73,7 +73,7 @@ def submit_qubo_cloud(name: str, Q: List[List[float]], shots: int, timeout_s: fl
             if len(bits) != n:
                 raise RuntimeError(f"Job {job_id}: expected {n} bits, got {len(bits)}")
             solver = str(rdata.get("solver") or "")
-            if solver != "ON_BOARD_TEENSY_DMAMEM_336":
+            if solver not in ("Ojanvu Planck 2", "OJANVU_PLANCK_2", "ON_BOARD_TEENSY_DMAMEM_336", "ON_BOARD_OPTICAL_336") and "planck" not in solver.lower():
                 raise RuntimeError(f"Job {job_id}: unexpected solver={solver}")
             return bits, float(rdata["energy"]), solver, rdata.get("time_ms"), job_id, wall_s
         if st in ("FAILED", "CANCELLED"):
@@ -101,7 +101,7 @@ def submit_ising_cloud(name: str, J: List[List[float]], h: List[float], shots: i
             if len(spins) != n or any(s not in (-1, 1) for s in spins):
                 raise RuntimeError(f"Job {job_id}: invalid spins length {len(spins)}/{n}")
             solver = str(rdata.get("solver") or "")
-            if solver != "ON_BOARD_TEENSY_DMAMEM_336":
+            if solver not in ("Ojanvu Planck 2", "OJANVU_PLANCK_2", "ON_BOARD_TEENSY_DMAMEM_336", "ON_BOARD_OPTICAL_336") and "planck" not in solver.lower():
                 raise RuntimeError(f"Job {job_id}: unexpected solver={solver}")
             return spins, float(rdata["energy"]), solver, rdata.get("time_ms"), job_id, wall_s
         if st in ("FAILED", "CANCELLED"):

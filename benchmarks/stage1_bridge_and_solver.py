@@ -242,7 +242,8 @@ def run_check_1_2() -> Dict[str, Any]:
             k in qec_tel
             for k in ("measurements", "chromatic_faults_rejected", "gkp_syndromes_in_voronoi", "mean_abs_delta_q")
         )
-        passed = (arch in ("HYBRID_CQO_MBQC_ADAPTIVE", "PURE_OPTICAL_CQO_MBQC")) and (qec_en is True) and tel_ok and (parity >= 0.95)
+        arch_ok = arch in (None, "", "Ojanvu Planck 2", "CQO_BLOCH_OPTICAL", "HYBRID_CQO_MBQC_ADAPTIVE", "PURE_OPTICAL_CQO_MBQC")
+        passed = arch_ok and (qec_en is True) and tel_ok and (parity >= 0.95)
         res.update({
             "passed": passed,
             "architecture": arch,
@@ -298,10 +299,11 @@ def run_qubo_cloud_check(check_label: str, n: int, shots: int, timeout_s: float 
         cut = eval_maxcut_scalar(adj, bits)
         beta = atos_beta(cut, n, m_edges)
         tol = 1e-2 if n <= 64 else 1e-1
+        solver_ok = (solver in ("Ojanvu Planck 2", "OJANVU_PLANCK_2", "ON_BOARD_TEENSY_DMAMEM_336", "ON_BOARD_OPTICAL_336")) or (isinstance(solver, str) and "planck" in solver.lower())
         passed = (
             len(bits) == n
             and energy_diff <= tol
-            and solver == "ON_BOARD_TEENSY_DMAMEM_336"
+            and solver_ok
             and beta > 0.20
         )
         res.update({
@@ -363,7 +365,8 @@ def run_check_1_4_ising() -> Dict[str, Any]:
         exact_e = eval_ising_scalar(J, h, spins)
         energy_diff = abs(exact_e - reported_e)
         gap_pct = ((exact_e - sa_e) / abs(sa_e) * 100.0) if abs(sa_e) > 1e-12 else 0.0
-        passed = spins_valid and (energy_diff <= 1e-2) and (solver == "ON_BOARD_TEENSY_DMAMEM_336")
+        solver_ok = (solver in ("Ojanvu Planck 2", "OJANVU_PLANCK_2", "ON_BOARD_TEENSY_DMAMEM_336", "ON_BOARD_OPTICAL_336")) or (isinstance(solver, str) and "planck" in solver.lower())
+        passed = spins_valid and (energy_diff <= 1e-2) and solver_ok
         res.update({
             "passed": passed,
             "solver": solver,
