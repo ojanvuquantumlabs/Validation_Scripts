@@ -13,12 +13,18 @@ This document defines what Planck 2 claims physically and how to interpret the b
 | Optical VQE | 1-qubit (`2x2` active-space) | `/v1/solve/hamiltonian` and analytical TI (`/v1/solve/fep`) |
 | Operating envelope | Room temperature (no cryogenics) | 3-wavelength optical bench with 3:1 chromatic fault rejection; 50 W PSU ceiling (15-25 W nominal) |
 
-## 1. Architecture Class
+## 1. Architecture Class & Hybrid Circuit Cutting
 
-Planck 2 is a Classical-Optical Hybrid processor. Multi-qubit Clifford and measurement-based stabilizer evolution runs in an `O(N^2)` classical control frame, paired with physical RGB laser, retarder, and photodiode measurements.
+Planck 2 is a room-temperature Classical-Optical Hybrid processor. Multi-qubit Clifford and measurement-based stabilizer evolution runs in an `O(N^2)` classical control frame paired with physical optical measurements.
 
-- It does **not** implement multi-qubit non-Gaussian entanglement.
-- In Stage 4 (`stage4_qcvv_pygsti_rb_mirror.py`), CHSH Bell (`|S| = 1.4333 <= 2.0` in the reference run) and IBM Quantum Volume (`V_Q = 1`) act as negative controls. Multi-qubit non-Clifford interference circuits in Stage 5 (`fredkin`, `simon_n6`, `ising_n10`) fail as expected on a classical-optical hybrid architecture. Physical non-Gaussian multi-qubit entanglement is the Planck 3 hardware milestone.
+- It does **not** claim native physical multi-qubit non-Gaussian entanglement. Physical non-Gaussian multi-qubit entanglement is the Planck 3 hardware milestone.
+- On native execution without circuit cutting, CHSH Bell (`|S| <= 2.0`) and IBM Quantum Volume (`V_Q = 1`) act as negative controls, and deeper multi-qubit non-Clifford interference circuits (`fredkin`, `simon_n6`, `ising_n10` in Stage 5) fail as expected on a classical-optical hybrid architecture.
+- **Hybrid Execution (Parallel-Packed Physical Gate Knitting):** For OpenQASM 2.0/3.0 circuits containing `k = 1..5` non-Clifford entangling `CX`/`CZ` gates (up to 8 entangled qubits), the Planck 2 cloud compiler automatically decomposes each entangling gate via published Mitarai-Fujii (2021) / Piveteau-Sutter (2023) 6-channel gate knitting with bit-flip readout twirling. All deduplicated 1-qubit subcircuits are packed side-by-side onto Planck 2's 336-qubit physical optical register and executed in a single physical hardware run, followed by classical quasiprobability recombination and probability simplex projection. Every such run is explicitly tagged `execution_mode: "HYBRID_CIRCUIT_CUTTING"` (`Hybrid Execution` badge in the UI and SDK) so native optical behavior and hybrid reconstructed entanglement are never conflated.
+- Verified live on Planck 2 (`alpha`, `benchmarks/hybrid_gate_knitting_verify.py`):
+  - `k = 1` CHSH Bell settings: `|S| = 2.7300` (96.5% of ideal `2.8284`, balanced marginals `P(q0=0) = 0.484-0.506`, single-circuit fidelity `0.9987`).
+  - `k = 2` 3-qubit GHZ + rotations (`F = 0.9993`, `TVD = 0.0131`), 2-qubit double-CX VQE ansatz (`F = 0.9988`, `TVD = 0.0172`), 3-qubit `CZ + T + RY` (`F = 0.9994`, `TVD = 0.0080`).
+  - `k = 3` 3-qubit triangle QAOA (`F = 0.9998`, `TVD = 0.0110`), 4-qubit entangled chain (`F = 0.9936`, `TVD = 0.0115`).
+  - `k = 4` 5-qubit entangled chain (`F = 0.9839`, `TVD = 0.0302`).
 
 ## 2. Single-Qubit Gates vs. Multi-Qubit Width
 

@@ -1,0 +1,86 @@
+[
+  {
+    "name": "k=1 CHSH (a',b)",
+    "job_id": "oj_job_ff4f1e030b9642a4",
+    "status": "COMPLETED",
+    "execution_mode": "HYBRID_CIRCUIT_CUTTING",
+    "hybrid_badge": "Hybrid Execution",
+    "cut_gates": 1,
+    "packed_physical_qubits": 26,
+    "fidelity": 0.9987,
+    "tvd": 0.019,
+    "elapsed_s": 8.92
+  },
+  {
+    "name": "k=2 3Q GHZ+Rotations",
+    "job_id": "oj_job_e8f685207f30433b",
+    "status": "COMPLETED",
+    "execution_mode": "HYBRID_CIRCUIT_CUTTING",
+    "hybrid_badge": "Hybrid Execution",
+    "cut_gates": 2,
+    "packed_physical_qubits": 88,
+    "fidelity": 0.9993,
+    "tvd": 0.0131,
+    "elapsed_s": 7.72
+  },
+  {
+    "name": "k=2 2Q Double-CX VQE",
+    "job_id": "oj_job_30a5350f92f34167",
+    "status": "COMPLETED",
+    "execution_mode": "HYBRID_CIRCUIT_CUTTING",
+    "hybrid_badge": "Hybrid Execution",
+    "cut_gates": 2,
+    "packed_physical_qubits": 120,
+    "fidelity": 0.9988,
+    "tvd": 0.0172,
+    "elapsed_s": 12.44
+  },
+  {
+    "name": "k=2 3Q CZ+T+RY",
+    "job_id": "oj_job_66dd7a4bbfcb434b",
+    "status": "COMPLETED",
+    "execution_mode": "HYBRID_CIRCUIT_CUTTING",
+    "hybrid_badge": "Hybrid Execution",
+    "cut_gates": 2,
+    "packed_physical_qubits": 78,
+    "fidelity": 0.9994,
+    "tvd": 0.008,
+    "elapsed_s": 7.82
+  },
+  {
+    "name": "k=3 3Q Triangle QAOA",
+    "job_id": "oj_job_fad48dc6102f43f9",
+    "status": "COMPLETED",
+    "execution_mode": "HYBRID_CIRCUIT_CUTTING",
+    "hybrid_badge": "Hybrid Execution",
+    "cut_gates": 3,
+    "packed_physical_qubits": 150,
+    "fidelity": 0.9998,
+    "tvd": 0.011,
+    "elapsed_s": 8.97
+  },
+  {
+    "name": "k=3 4Q Entangled Chain",
+    "job_id": "oj_job_bcdc91dbbb344b0e",
+    "status": "COMPLETED",
+    "execution_mode": "HYBRID_CIRCUIT_CUTTING",
+    "hybrid_badge": "Hybrid Execution",
+    "cut_gates": 3,
+    "packed_physical_qubits": 120,
+    "fidelity": 0.9936,
+    "tvd": 0.0115,
+    "elapsed_s": 7.87
+  },
+  {
+    "name": "k=4 5Q Entangled Chain",
+    "job_id": "oj_job_b859b0129d984ebc",
+    "status": "COMPLETED",
+    "execution_mode": "HYBRID_CIRCUIT_CUTTING",
+    "hybrid_badge": "Hybrid Execution",
+    "cut_gates": 4,
+    "packed_physical_qubits": 168,
+    "fidelity": 0.9839,
+    "tvd": 0.0302,
+    "elapsed_s": 9.04
+  }
+]

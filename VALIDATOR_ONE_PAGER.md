@@ -10,7 +10,8 @@ Planck 2 is a room-temperature Classical-Optical Hybrid system multiplexing 1,00
 | :--- | :--- | :--- |
 | Physical optical qumodes | 1,008 qumodes per shot (3 WDM x 336 TDM) | Optical interlock aborts execution if light paths are blocked |
 | Programmable logical qubits | 336 logical qubits (OpenQASM 2.0 `q[0..335]`) | Single-qubit gate suites (`pyGSTi`, RB) compile in the control frame before 1 physical readout; multi-qubit circuits (`2Q..336Q`) pulse every measured qubit optically |
-| Multi-qubit Clifford / MBQC | Up to 128 correlated qubits (`O(N^2)` stabilizer frame + optical readout) | Classical-optical hybrid: **no multi-qubit non-Gaussian entanglement** (`CHSH |S| <= 2.0`, `V_Q = 1`); physical multi-qubit entanglement is the Planck 3 milestone |
+| Multi-qubit Clifford / MBQC | Up to 128 correlated qubits (`O(N^2)` stabilizer frame + optical readout) | Classical-optical hybrid: **no native physical non-Gaussian entanglement** (`CHSH |S| <= 2.0` natively, `V_Q = 1`); physical multi-qubit entanglement is the Planck 3 milestone |
+| Non-Clifford Gate Knitting (`Hybrid Execution`) | `k = 1..5` cut `CX`/`CZ` gates (up to 8 entangled qubits, packed into 336 physical optical wires) | Executes all 1-qubit subcircuits physically on Planck 2 and reconstructs entangled correlations via Mitarai-Fujii gate knitting; explicitly badged `Hybrid Execution` (`HYBRID_CIRCUIT_CUTTING`) |
 | QUBO / Ising solver | Up to 336 variables (`/v1/solve/qubo`, `/v1/solve/ising`) | On-board optically seeded hybrid accelerator, not 336 entangled annealing qubits |
 | Optical VQE | 1-qubit (`2x2`) active-space Hamiltonians + TI | Photodiode `⟨Z⟩` measurement + pure-state `⟨X⟩` reconstruction |
 
@@ -25,7 +26,7 @@ All scripts and sanitized JSON outputs (with per-job IDs) are public in [ojanvuq
 
 ## Participating as an External Validator
 
-1. **What you get:** A dedicated `OJANVU_API_KEY`, scheduled solo access to the physical bench, and full access to the Python/Node SDK (`ojanvu==1.0.4` on PyPI and npm) plus the open-source validation repo.
+1. **What you get:** A dedicated `OJANVU_API_KEY`, scheduled solo access to the physical bench, and full access to the Python/Node SDK (`ojanvu==1.0.6` on PyPI and npm) plus the open-source validation repo.
 2. **Reproduce & probe blindly:** Run the automated suite (`python3 run_validation.py --stages all`) or submit your own unseen OpenQASM circuits and QUBO/Ising matrices to `https://api.ojanvu.com`.
 3. **Optional live hardware check:** During a short video call, submit jobs from your machine while we physically block an optical channel to verify the hardware optical interlock in real time.
 
