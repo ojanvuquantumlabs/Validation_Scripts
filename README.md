@@ -8,12 +8,13 @@ Read [SCOPE.md](SCOPE.md) before evaluating results so the hardware model and me
 
 | Capability | Supported Scope | Validated In |
 | :--- | :--- | :--- |
-| Physical optical qumodes | 1,008 orthogonal qumodes (3 WDM wavelengths x 336 TDM slots) | Stages 2, 3, 10 |
-| Logical qubits | Up to 336 logical qubits (up to 128Q multi-qubit Clifford / MBQC stabilizer feedforward) | Stages 2, 3, 4, 5, 10 |
-| Gate set | 1Q (`h`, `x`, `y`, `z`, `s`, `sdg`, `t`, `tdg`, `rx`, `ry`, `rz`, `u1..u3`, `id`), 2Q (`cx`, `cz`, `swap`), `measure`, classical `if` | Stages 3, 4, 5, 10 |
-| QUBO / Ising solver | Up to 336 variables (all-to-all couplings) | Stages 1, 6, 7, 9 |
-| Optical VQE | 1-qubit (`2x2` active-space) Hamiltonians + analytical TI | Stage 8 |
-| Operating environment | Room temperature, 3-wavelength optical bench with 3:1 chromatic fault rejection, 50 W max PSU | Stages 2, 3, 9 |
+| Programmable qubits (OpenQASM 2.0 / 3.0) | Up to 336 programmable qubits (up to 128Q multi-qubit Clifford / MBQC stabilizer feedforward) | Stages 2, 3, 4, 5, 10 |
+| Single-qubit gates (1Q, native optical) | `h`, `x`, `y`, `z`, `s`, `sdg`, `t`, `tdg`, `sx`, `sxdg`, `rx`, `ry`, `rz`, `p`, `u`, `u1..u3`, `id` | Stages 2, 3, 4, 5, 10 |
+| Multi-qubit Clifford & control (native) | `cx`, `cz`, `swap`, `measure`, mid-circuit classical `if` feedforward | Stages 3, 4, 5, 10 |
+| Multi-qubit non-Clifford (`Hybrid Execution`) | `cx`, `cz`, `rzz`, `cp`, `cu1`, `cphase`, `crz` (`k = 1..5` cut gates, up to 8 entangled qubits, automatic `cx; rz; cx -> rzz` fusion) | `hybrid_gate_knitting_verify.py`, Stages 4, 5 |
+| QUBO / Ising & Cloud BQM solver | Up to 512 native dense all-to-all variables (`/v1/solve/qubo`, `/v1/solve/ising`; baseline scripts test through N=336) and up to 1,000,000 sparse Cloud BQM variables (`/v1/solve/qubo/hybrid`) | Stages 1, 6, 7, 9 |
+| Coherent Linear Solver & Optical VQE | Up to 26x26 linear systems (`/v1/solve/linear`); 1-qubit (`2x2` active-space) VQE + analytical TI (`/v1/solve/hamiltonian`, `/v1/solve/fep`) | Stage 8, QOBLIB 03-birkhoff |
+| Operating environment | Room temperature optical bench (no cryogenics), 50 W max PSU (15-25 W nominal) | Stages 2, 3, 9 |
 
 See [SCOPE.md](SCOPE.md) for architecture and metrology boundaries (including single-qubit vs. multi-qubit optical pulsing and non-entangling limits).
 

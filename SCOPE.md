@@ -6,12 +6,13 @@ This document defines what Planck 2 claims physically and how to interpret the b
 
 | Parameter | Limit / Specification | Notes |
 | :--- | :--- | :--- |
-| Physical optical qumodes | 1,008 orthogonal qumodes (3 WDM x 336 TDM) | Three optical wavelengths multiplexed across 336 time-division slots per shot with 3:1 chromatic fault rejection (verified in Stage 10) |
-| Logical qubits (OpenQASM 2.0) | Up to 336 logical qubits (128Q Clifford / MBQC) | 336Q register readout verified in Stage 10; correlated multi-qubit Clifford / MBQC stabilizer feedforward up to 128Q verified via 64Q/128Q GHZ and 128Q BV in Stage 10 and 32Q mirror circuits in Stage 4 |
-| Supported gate set | 1Q: `h`, `x`, `y`, `z`, `s`, `sdg`, `t`, `tdg`, `rx`, `ry`, `rz`, `u1`, `u2`, `u3`, `id`<br>2Q: `cx`, `cz`, `swap`<br>Control: `measure`, `if` | Supports mid-circuit measurement and classical `if` feedforward |
-| QUBO / Ising solver | Up to 336 variables | `/v1/solve/qubo` and `/v1/solve/ising`; TNO Q-Score tested through N=336 |
-| Optical VQE | 1-qubit (`2x2` active-space) | `/v1/solve/hamiltonian` and analytical TI (`/v1/solve/fep`) |
-| Operating envelope | Room temperature (no cryogenics) | 3-wavelength optical bench with 3:1 chromatic fault rejection; 50 W PSU ceiling (15-25 W nominal) |
+| Programmable qubits (OpenQASM 2.0 / 3.0) | Up to 336 programmable qubits (128Q Clifford / MBQC) | 336Q register readout verified in Stage 10; correlated multi-qubit Clifford / MBQC stabilizer feedforward up to 128Q verified via 64Q/128Q GHZ and 128Q BV in Stage 10 and 32Q mirror circuits in Stage 4 |
+| Single-qubit gates (1Q, native) | `h`, `x`, `y`, `z`, `s`, `sdg`, `t`, `tdg`, `sx`, `sxdg`, `rx`, `ry`, `rz`, `p`, `u`, `u1`, `u2`, `u3`, `id` | Native physical optical execution across up to 336 programmable qubits |
+| Multi-qubit Clifford & control (native) | `cx`, `cz`, `swap`, `measure`, classical `if` | Native stabilizer feedforward up to 128 correlated qubits |
+| Multi-qubit non-Clifford (`Hybrid Execution`) | `cx`, `cz`, `rzz`, `cp`, `cu1`, `cphase`, `crz` (plus automatic `cx; rz; cx -> rzz` fusion) | Parallel-Packed Physical Gate Knitting (`k = 1..5` cuts, up to 8 entangled qubits, packed into 336 physical wires in 1 job), explicitly badged `Hybrid Execution` |
+| QUBO / Ising & Cloud BQM solver | Up to 512 native dense all-to-all variables; up to 1,000,000 sparse Cloud BQM variables | `/v1/solve/qubo`, `/v1/solve/ising`, `/v1/solve/qubo/hybrid`; Stage 6 baseline tests through N=336 (TNO Q-Score 512 verified on native 512 core) |
+| Coherent Linear Solver & Optical VQE | Up to 26x26 linear systems (`/v1/solve/linear`); 1-qubit (`2x2` active-space) VQE + TI (`/v1/solve/hamiltonian`, `/v1/solve/fep`) | Verified on Stage 8 and 40/40 QOBLIB `03-birkhoff` instances |
+| Operating envelope | Room temperature (no cryogenics) | Ambient optical bench; 50 W PSU ceiling (15-25 W nominal) |
 
 ## 1. Architecture Class & Hybrid Circuit Cutting
 
@@ -19,11 +20,11 @@ Planck 2 is a room-temperature Classical-Optical Hybrid processor. Multi-qubit C
 
 - It does **not** claim native physical multi-qubit non-Gaussian entanglement. Physical non-Gaussian multi-qubit entanglement is the Planck 3 hardware milestone.
 - On native execution without circuit cutting, CHSH Bell (`|S| <= 2.0`) and IBM Quantum Volume (`V_Q = 1`) act as negative controls, and deeper multi-qubit non-Clifford interference circuits (`fredkin`, `simon_n6`, `ising_n10` in Stage 5) fail as expected on a classical-optical hybrid architecture.
-- **Hybrid Execution (Parallel-Packed Physical Gate Knitting):** For OpenQASM 2.0/3.0 circuits containing `k = 1..5` non-Clifford entangling `CX`/`CZ` gates (up to 8 entangled qubits), the Planck 2 cloud compiler automatically decomposes each entangling gate via published Mitarai-Fujii (2021) / Piveteau-Sutter (2023) 6-channel gate knitting with bit-flip readout twirling. All deduplicated 1-qubit subcircuits are packed side-by-side onto Planck 2's 336-qubit physical optical register and executed in a single physical hardware run, followed by classical quasiprobability recombination and probability simplex projection. Every such run is explicitly tagged `execution_mode: "HYBRID_CIRCUIT_CUTTING"` (`Hybrid Execution` badge in the UI and SDK) so native optical behavior and hybrid reconstructed entanglement are never conflated.
-- Verified live on Planck 2 (`alpha`, `benchmarks/hybrid_gate_knitting_verify.py`):
-  - `k = 1` CHSH Bell settings: `|S| = 2.7300` (96.5% of ideal `2.8284`, balanced marginals `P(q0=0) = 0.484-0.506`, single-circuit fidelity `0.9987`).
-  - `k = 2` 3-qubit GHZ + rotations (`F = 0.9993`, `TVD = 0.0131`), 2-qubit double-CX VQE ansatz (`F = 0.9988`, `TVD = 0.0172`), 3-qubit `CZ + T + RY` (`F = 0.9994`, `TVD = 0.0080`).
-  - `k = 3` 3-qubit triangle QAOA (`F = 0.9998`, `TVD = 0.0110`), 4-qubit entangled chain (`F = 0.9936`, `TVD = 0.0115`).
+- **Hybrid Execution (Parallel-Packed Physical Gate Knitting):** For OpenQASM 2.0/3.0 circuits containing `k = 1..5` non-Clifford entangling gates (`cx`, `cz`, `rzz`, `cp`, `cu1`, `cphase`, `crz`, up to 8 entangled qubits), the Planck 2 compiler automatically applies pre-cut peephole fusion (`cx; rz(theta); cx -> rzz(theta)`) and decomposes each entangling gate via published Mitarai-Fujii (2021) / Piveteau-Sutter (2023) angle-dependent 6-channel gate knitting with bit-flip readout twirling. All deduplicated 1-qubit subcircuits are packed side-by-side onto Planck 2's 336-qubit physical optical register and executed in a single physical hardware run, followed by classical quasiprobability recombination and probability simplex projection. Every such run is explicitly tagged `execution_mode: "HYBRID_CIRCUIT_CUTTING"` (`Hybrid Execution` badge in the UI and SDK) so native optical behavior and hybrid reconstructed entanglement are never conflated.
+- Verified live on Planck 2 (`alpha`, `benchmarks/hybrid_gate_knitting_verify.py`, Stage 4.5, Stage 5):
+  - `k = 1` CHSH Bell settings: `|S| = 2.7667` in official Stage 4.5 (97.8% of ideal `2.8284`, single-circuit fidelity `0.9987`).
+  - `k = 2` PNNL QASMBench `teleportation_n3` (`F_H = 0.9802`, up from `0.4003`), 3-qubit GHZ + rotations (`F = 0.9993`), 2-qubit `cx-rz-cx` VQE (`F = 0.9981`, fused to `k = 1`, 26 wires), 3-qubit `CZ + T + RY` (`F = 0.9994`), 3-qubit native `rzz + crz` (`F = 0.9995`).
+  - `k = 3` Official `QEDC-QFT-3Q` (`F = 0.9994`, `3x cu1`), 3-qubit triangle QAOA (`F = 0.9998`), 3-qubit 6-`CX` QAOA (`3x cx-rz-cx` fused to 3 `rzz`, 54 wires, `F = 0.9886`), 4-qubit entangled chain (`F = 0.9936`).
   - `k = 4` 5-qubit entangled chain (`F = 0.9839`, `TVD = 0.0302`).
 
 ## 2. Single-Qubit Gates vs. Multi-Qubit Width
