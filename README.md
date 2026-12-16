@@ -1,14 +1,16 @@
-# Planck 2 Hardware Validation Suite
+# Ojanvu Planck 2 Hardware Validation Suite
 
-This repository contains the live cloud validation scripts for the Ojanvu Planck 2 system (`https://api.ojanvu.com`). Each benchmark submits OpenQASM circuits, QUBO/Ising matrices, or optical VQE Hamiltonians over HTTPS to a physical Planck 2 device and writes raw JSON outputs (including job IDs and shot counts) for independent review.
+This repository contains the live cloud validation scripts for the **Ojanvu Planck 2 Room-Temperature Quantum Computer** ([https://www.ojanvu.com](https://www.ojanvu.com) | [https://cloud.ojanvu.com](https://cloud.ojanvu.com)). Each benchmark submits OpenQASM circuits, QUBO/Ising matrices, linear systems, or VQE Hamiltonians over HTTPS to a physical Planck 2 device and writes raw JSON outputs (including public SHA-256 verifiable `oj_job_*` IDs at [https://cloud.ojanvu.com/verify](https://cloud.ojanvu.com/verify)) for independent review.
 
-Read [SCOPE.md](SCOPE.md) before evaluating results so the hardware model and measurement boundaries are clear.
+- **External Validators Start Here:** Read [VALIDATORS_GUIDE.md](VALIDATORS_GUIDE.md) for recommended validation tracks, official naming, BibTeX citation, GitHub topics, and how to get featured with your institution on [ojanvu.com/research/validations](https://www.ojanvu.com/research/validations/).
+- **Ready-to-Use Report Template:** Copy [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md) directly into your validation repository.
+- **Technical Scope:** Read [SCOPE.md](SCOPE.md) before evaluating results so the hardware model and measurement boundaries are clear.
 
 ## System Specifications
 
 | Capability | Supported Scope | Validated In |
 | :--- | :--- | :--- |
-| Programmable qubits (OpenQASM 2.0 / 3.0) | Up to 336 programmable qubits (up to 128Q multi-qubit Clifford / MBQC stabilizer feedforward) | Stages 2, 3, 4, 5, 10 |
+| Programmable qubits (OpenQASM 2.0 / 3.0) | Up to 336 programmable qubits (full 336Q multi-qubit Clifford / MBQC stabilizer feedforward) | Stages 2, 3, 4, 5, 10 |
 | Single-qubit gates (1Q, native optical) | `h`, `x`, `y`, `z`, `s`, `sdg`, `t`, `tdg`, `sx`, `sxdg`, `rx`, `ry`, `rz`, `p`, `u`, `u1..u3`, `id` | Stages 2, 3, 4, 5, 10 |
 | Multi-qubit Clifford & control (native) | `cx`, `cz`, `swap`, `measure`, mid-circuit classical `if` feedforward | Stages 3, 4, 5, 10 |
 | Multi-qubit non-Clifford (`Hybrid Execution`) | `cx`, `cz`, `rzz`, `cp`, `cu1`, `cphase`, `crz` (`k = 1..5` cut gates, up to 8 entangled qubits, automatic `cx; rz; cx -> rzz` fusion) | `hybrid_gate_knitting_verify.py`, Stages 4, 5 |
