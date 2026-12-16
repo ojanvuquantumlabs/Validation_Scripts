@@ -1,4 +1,4 @@
-# AI-Assisted Validator Master Prompt (Ojanvu Planck 2)
+# AI Assisted Validator (Ojanvu Planck 2)
 
 If you are using an AI coding agent (Antigravity, Claude Code, Cursor, Codex, etc.) to run the **10-Stage Ojanvu Planck 2 Hardware Validation Suite** and generate your public validation report, copy and paste the prompt below directly into your agent.
 

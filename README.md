@@ -2,8 +2,7 @@
 
 This repository contains the live cloud validation scripts for the **Ojanvu Planck 2 Room-Temperature Quantum Computer** ([https://www.ojanvu.com](https://www.ojanvu.com) | [https://cloud.ojanvu.com](https://cloud.ojanvu.com)). Each benchmark submits OpenQASM circuits, QUBO/Ising matrices, linear systems, or VQE Hamiltonians over HTTPS to a physical Planck 2 device and writes raw JSON outputs (including public SHA-256 verifiable `oj_job_*` IDs at [https://cloud.ojanvu.com/verify](https://cloud.ojanvu.com/verify)) for independent review.
 
-- **External Validators Start Here:** Read [VALIDATORS_GUIDE.md](VALIDATORS_GUIDE.md) for step-by-step instructions to run all 10 stages, official naming, BibTeX citation, GitHub topics, and how to get featured with your institution on [ojanvu.com/research/validations](https://www.ojanvu.com/research/validations/).
-- **Using an AI Coding Agent?** Copy the ready-to-use master prompt from [AI_VALIDATOR_PROMPT.md](AI_VALIDATOR_PROMPT.md) (includes strict live-hardware rules and AI-assisted disclosure).
+- **External Validators Start Here:** Read [VALIDATORS_GUIDE.md](VALIDATORS_GUIDE.md) for recommended validation tracks, official naming, BibTeX citation, GitHub topics, and how to get featured with your institution on [ojanvu.com/research/validations](https://www.ojanvu.com/research/validations/).
 - **Ready-to-Use Report Template:** Copy [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md) directly into your validation repository.
 - **Technical Scope:** Read [SCOPE.md](SCOPE.md) before evaluating results so the hardware model and measurement boundaries are clear.
 
