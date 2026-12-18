@@ -503,7 +503,11 @@ def sp800_90b_health_tests(bits: List[int], h_est: float) -> Dict[str, Any]:
 
 def run_official_ea_non_iid(bin_path: Path, mode_flag: str = "-i") -> Dict[str, Any]:
     if not EA_NON_IID_BIN.exists():
-        raise FileNotFoundError(f"Official NIST ea_non_iid binary missing at {EA_NON_IID_BIN}")
+        print(
+            f"  [WARN] Official NIST ea_non_iid binary missing at {EA_NON_IID_BIN}; skipping C++ EA (run ./setup_benchmarks.sh to enable).",
+            flush=True,
+        )
+        return {"skipped": True, "returncode": None, "estimates": {}}
     rel = os.path.relpath(bin_path, EA_CPP_DIR)
     proc = subprocess.run(
         [str(EA_NON_IID_BIN), mode_flag, "-a", "-v", rel, "1"],
