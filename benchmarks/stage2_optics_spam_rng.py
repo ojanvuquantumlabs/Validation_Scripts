@@ -558,7 +558,88 @@ def run_official_ea_iid(bin_path: Path, mode_flag: str = "-c") -> Dict[str, Any]
     }
 
 
+def run_2_5_full_qrng_1m() -> Dict[str, Any]:
+    """Full-scale 1,000,000-bit /v1/qrng/raw + 131,072-bit pure /v1/qrng/seed NIST audit."""
+    print("\n" + "-" * 80, flush=True)
+    print("  [2.5] FULL-SCALE DEDICATED QRNG AUDIT (1,000,000 RAW BITS + 131,072 PURE SEED BITS)", flush=True)
+    print("-" * 80, flush=True)
+
+    raw_bits: List[int] = []
+    raw_jobs: List[Dict[str, Any]] = []
+    for b in range(25):
+        payload = http_get_json("/v1/qrng/raw?samples=10000", timeout=60.0)
+        res = payload.get("result") or payload
+        jid = str(payload.get("job_id") or "")
+        rct_ok = bool(res.get("rct_pass", True))
+        apt_ok = bool(res.get("apt_pass", True))
+        if not (rct_ok and apt_ok):
+            raise RuntimeError(f"QRNG raw batch {b+1} failed 90B health test (rct={rct_ok}, apt={apt_ok}, job={jid})")
+        hex_str = str(res.get("hex") or "")
+        batch_bits: List[int] = []
+        for ch in hex_str:
+            v = int(ch, 16)
+            batch_bits.extend([(v >> 3) & 1, (v >> 2) & 1, (v >> 1) & 1, v & 1])
+        raw_bits.extend(batch_bits)
+        raw_jobs.append({"batch": b + 1, "job_id": jid, "bits": len(batch_bits), "rct_pass": rct_ok, "apt_pass": apt_ok})
+        if (b + 1) % 5 == 0 or b == 0:
+            print(f"  [QRNG Raw {b+1:2d}/25] job={jid} | bits={len(raw_bits):,} | rct={rct_ok} apt={apt_ok}", flush=True)
+
+    raw_1m_path = RESULTS_DIR / "stage2_qrng_raw_1M_1byte_per_bit.bin"
+    raw_1m_path.write_bytes(bytes(raw_bits))
+    ea_raw_1m = run_official_ea_non_iid(raw_1m_path, mode_flag="-i")
+    mcv_raw_1m = ea_raw_1m["estimates"].get("most_common_value") or max(
+        0.1, -math.log2(max(sum(raw_bits), len(raw_bits) - sum(raw_bits)) / len(raw_bits))
+    )
+    health_1m = sp800_90b_health_tests(raw_bits, h_est=mcv_raw_1m)
+    print(f"  [QRNG 1M Raw 90B (-i)] RC={ea_raw_1m['returncode']} | estimates={ea_raw_1m['estimates']}", flush=True)
+    print(f"  [QRNG 1M Health RCT]   max_run={health_1m['rct']['max_run_observed']} (< {health_1m['rct']['cutoff_C']}): {'PASS' if health_1m['rct']['pass'] else 'FAIL'}", flush=True)
+
+    seed_bits: List[int] = []
+    seed_jobs: List[Dict[str, Any]] = []
+    seed_payload = attach_device_id({"bytes": 256}, DEVICE_ID)
+    for b in range(64):
+        payload = http_post_json("/v1/qrng/seed?sync=true", seed_payload, timeout=60.0)
+        res = payload.get("result") or payload
+        jid = str(payload.get("job_id") or "")
+        seed_hex = str(res.get("seed_hex") or "")
+        if not seed_hex:
+            raise RuntimeError(f"QRNG seed batch {b+1} returned no seed_hex (job={jid})")
+        rct_ok = bool(res.get("rct_pass", True))
+        apt_ok = bool(res.get("apt_pass", True))
+        if not (rct_ok and apt_ok):
+            raise RuntimeError(f"QRNG seed batch {b+1} failed 90B health test (rct={rct_ok}, apt={apt_ok}, job={jid})")
+        raw_bytes = bytes.fromhex(seed_hex)
+        for byte_val in raw_bytes:
+            for bit_i in range(7, -1, -1):
+                seed_bits.append((byte_val >> bit_i) & 1)
+        seed_jobs.append({"batch": b + 1, "job_id": jid, "bytes": len(raw_bytes), "rct_pass": rct_ok, "apt_pass": apt_ok})
+        if (b + 1) % 16 == 0 or b == 0:
+            print(f"  [QRNG Seed {b+1:2d}/64] job={jid} | pure_bits={len(seed_bits):,} | rct={rct_ok} apt={apt_ok}", flush=True)
+
+    seed_1b_path = RESULTS_DIR / "stage2_qrng_seed_131k_1byte_per_bit.bin"
+    seed_1b_path.write_bytes(bytes(seed_bits))
+    sts_seed = run_sp800_22_suite(seed_bits, block_M=1024)
+    ea_seed_iid = run_official_ea_iid(seed_1b_path, mode_flag="-c")
+    print(f"  [NIST 800-22 Pure Seed ({sts_seed['n_bits']:,}b)] Passed {sts_seed['passed']}/{sts_seed['total']}", flush=True)
+    for r in sts_seed["tests"]:
+        print(f"      - {r['test']:<28s} p={r['p_value']:.4f}  [{'PASS' if r['pass_0_01'] else 'FAIL'}]", flush=True)
+
+    return {
+        "raw_bits_count": len(raw_bits),
+        "raw_1m_file": str(raw_1m_path),
+        "raw_batches": raw_jobs,
+        "official_sp800_90b_raw_1m": ea_raw_1m,
+        "health_tests_raw_1m": health_1m,
+        "pure_seed_bits_count": len(seed_bits),
+        "pure_seed_file": str(seed_1b_path),
+        "seed_batches": seed_jobs,
+        "sp800_22_pure_seed": sts_seed,
+        "official_sp800_90b_pure_seed_iid": ea_seed_iid,
+    }
+
+
 def main() -> int:
+    full_qrng = ("--full-qrng" in sys.argv[1:]) or (os.environ.get("OJANVU_FULL_QRNG", "").strip().lower() in ("1", "true", "yes"))
     print("=" * 80, flush=True)
     print("  OJANVU PLANCK 2 - STAGE 2: OPTICS, SPAM & NIST RANDOMNESS VALIDATION", flush=True)
     print("=" * 80, flush=True)
@@ -599,6 +680,10 @@ def main() -> int:
     for r in sts_vn["tests"]:
         print(f"      - {r['test']:<28s} p={r['p_value']:.4f}  [{'PASS' if r['pass_0_01'] else 'FAIL'}]", flush=True)
 
+    full_qrng_report: Optional[Dict[str, Any]] = None
+    if full_qrng:
+        full_qrng_report = run_2_5_full_qrng_1m()
+
     runtime_s = round(time.time() - t0, 2)
     report = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
@@ -615,9 +700,15 @@ def main() -> int:
             "health_tests_raw": health,
             "sp800_22_raw": sts_raw,
             "sp800_22_vn": sts_vn,
-            "note": "Vendor self-assessment on 2,048 live optical bits; official NIST ESV filing requires >= 1,000,000 samples through an accredited NVLAP lab.",
+            "note": (
+                "Full 1,000,000-bit /v1/qrng/raw + 131,072-bit pure /v1/qrng/seed audit included in sub_2_5_full_qrng_1m."
+                if full_qrng_report
+                else "Vendor self-assessment on 2,048 live optical bits; pass --full-qrng for 1,000,000-bit /v1/qrng NIST audit."
+            ),
         },
     }
+    if full_qrng_report is not None:
+        report["sub_2_5_full_qrng_1m"] = full_qrng_report
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(report, indent=2), encoding="utf-8")

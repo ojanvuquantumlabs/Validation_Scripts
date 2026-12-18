@@ -77,6 +77,7 @@ def main() -> int:
     parser.add_argument("--python", default=None, help="Python executable for running benchmark scripts")
     parser.add_argument("--results-dir", default=None, help="Override output directory (default: ./results)")
     parser.add_argument("--stop-on-fail", action="store_true", help="Stop remaining stages if any stage exits non-zero")
+    parser.add_argument("--full-qrng", action="store_true", help="Enable 1,000,000-bit /v1/qrng NIST SP 800-90B/22 audit in Stage 2")
     parser.add_argument("--dry-run", action="store_true", help="Print resolved paths and commands without calling hardware")
     args = parser.parse_args()
 
@@ -87,6 +88,8 @@ def main() -> int:
     env = os.environ.copy()
     env["PYTHONUNBUFFERED"] = "1"
     env["OJANVU_RESULTS_DIR"] = str(results_dir)
+    if args.full_qrng:
+        env["OJANVU_FULL_QRNG"] = "1"
     if not env.get("SSL_CERT_FILE"):
         probe = subprocess.run(
             [py_exe, "-c", "import certifi; print(certifi.where())"],
